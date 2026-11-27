@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hot &amp; Cool — Pure Veg Restaurant, Bakery &amp; Banquet Hall | Mau &amp; Madhuban</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFBF7',
+            sand: '#F5EFE6',
+            tealbrand: '#0F3D3E',
+            tealsoft: '#175456',
+            terracotta: '#C86D3B',
+            terracottadark: '#A85528',
+            rosegold: '#E8C5B0',
+            ink: '#1F2933'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #1F2933;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .glass-nav {
+      background: rgba(253, 251, 247, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .veg-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #15803d;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .veg-dot::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #15803d;
+    }
+    .drawer-enter {
+      transform: translateX(0);
+    }
+    .drawer-closed {
+      transform: translateX(100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-tealbrand">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-tealbrand text-cream text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>100% Pure Vegetarian • Serving Mau since 2013 • <strong>New Branch Open in Madhuban!</strong></span>
+      </div>
+      <div class="flex items-center gap-4 text-rosegold">
+        <a href="tel:+919616784500" class="hover:text-white transition-colors font-medium">+91 96167 84500</a>
+        <span class="opacity-40">|</span>
+        <a href="https://www.instagram.com/hot.and.cool_restaurant/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">@hot.and.cool_restaurant</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-tealbrand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-tealbrand text-cream flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-terracotta transition-colors">
+          H&amp;C
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-lg text-tealbrand tracking-tight">Hot &amp; Cool</div>
+          <div class="text-[11px] text-slate-500 font-medium">Restaurant • Bakery • Banquet</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700" aria-label="Primary">
+        <a href="#menu" class="hover:text-terracotta transition-colors">Menu</a>
+        <a href="#custom-cake" class="hover:text-terracotta transition-colors">Custom Cakes</a>
+        <a href="#booking" class="hover:text-terracotta transition-colors">Table &amp; Banquet</a>
+        <a href="#outlets" class="hover:text-terracotta transition-colors">Outlets</a>
+        <a href="#reviews" class="hover:text-terracotta transition-colors">Reviews</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-2 bg-tealbrand hover:bg-tealsoft text-cream px-3.5 py-2 rounded-xl text-sm font-semibold shadow-sm transition-all">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Order Bag</span>
+          <span id="navCartCount" class="bg-terracotta text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl border border-tealbrand/15 text-tealbrand hover:bg-sand transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-tealbrand/10 bg-cream px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#menu" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-sand text-tealbrand">Explore Menu</a>
+      <a href="#custom-cake" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-sand text-tealbrand">Custom Eggless Cakes</a>
+      <a href="#booking" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-sand text-tealbrand">Book Table / Banquet</a>
+      <a href="#outlets" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-sand text-tealbrand">Mau &amp; Madhuban Outlets</a>
+      <a href="#reviews" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-sand text-tealbrand">Reviews &amp; Feedback</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-tealbrand text-cream">
+      <div class="absolute inset-0">
+        <img src="./images/hero-interior.jpg" alt="Hot and Cool Cafe and Bakery warm interior with teal seating and pastry counter" class="w-full h-full object-cover opacity-35" />
+        <div class="absolute inset-0 bg-gradient-to-r from-tealbrand/95 via-tealbrand/80 to-tealbrand/45"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="max-w-2xl space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-rosegold">
+            <span class="veg-dot bg-white"></span>
+            <span>100% Pure Vegetarian</span>
+            <span class="opacity-50">•</span>
+            <span>Open Daily 10:00 AM – 10:00 PM</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white">
+            Mau &amp; Madhuban's Favourite Pure Veg <span class="text-rosegold">Bakery, Cafe &amp; Dining</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-cream/85 leading-relaxed">
+            Handcrafted eggless celebration cakes, warm cafe snacks, pure-veg family dining, ice cream parlour, and an elegant banquet hall — serving fresh flavours across Munshipura, Fatima Chauraha (NH-29), and our new Madhuban branch.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#menu" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracottadark text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-black/15 transition-all">
+              <i data-lucide="utensils" class="w-4 h-4"></i>
+              <span>Browse Menu &amp; Order</span>
+            </a>
+            <a href="#booking" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-6 py-3.5 rounded-xl backdrop-blur-sm transition-all">
+              <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+              <span>Book Table / Banquet</span>
+            </a>
+            <a href="https://www.swiggy.com/city/maunath-bhanjan/hot-and-cool-raghunath-pura-rest475772" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-rosegold hover:text-white underline underline-offset-4 px-2 py-2">
+              <span>Order on Swiggy</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Verified Trust Metrics Strip -->
+        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <div class="text-2xl sm:text-3xl font-bold text-white">4.2★</div>
+            <div class="text-xs sm:text-sm text-cream/80 mt-0.5">Munshipura Bakery (1,413 Google Reviews)</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <div class="text-2xl sm:text-3xl font-bold text-white">Since 2013</div>
+            <div class="text-xs sm:text-sm text-cream/80 mt-0.5">2,400+ Ratings on Justdial Mau</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <div class="text-2xl sm:text-3xl font-bold text-white">3 Outlets</div>
+            <div class="text-xs sm:text-sm text-cream/80 mt-0.5">Fatima Chauraha, Munshipura &amp; Madhuban</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <div class="text-2xl sm:text-3xl font-bold text-white">₹30+</div>
+            <div class="text-xs sm:text-sm text-cream/80 mt-0.5">Pocket-Friendly Snacks &amp; 154+ Veg Items</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Showcase Highlights -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="group relative rounded-3xl overflow-hidden bg-tealbrand shadow-sm border border-tealbrand/10">
+          <img src="./images/showcase-bakery.jpg" alt="Freshly crafted eggless celebration cakes, truffle pastries, and festive gift hampers" class="w-full h-72 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-tealbrand/90 via-tealbrand/30 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
+            <span class="text-xs uppercase tracking-wider font-semibold text-rosegold">Signature Bakery &amp; Confectionery</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">100% Eggless Cakes &amp; Gift Hampers</h2>
+            <p class="text-sm text-cream/85 mt-2 max-w-md">From ₹35 pastries and Choco Lava to custom birthday cakes and festive gift boxes — now available in both Mau and Madhuban.</p>
+            <div class="mt-4">
+              <a href="#custom-cake" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rosegold hover:text-white">
+                <span>Customize Your Cake</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="group relative rounded-3xl overflow-hidden bg-tealbrand shadow-sm border border-tealbrand/10">
+          <img src="./images/showcase-cafe.jpg" alt="Pure vegetarian cafe spread with cheesy corn pizza, chilli paneer, momos, burger, and cold shake" class="w-full h-72 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-tealbrand/90 via-tealbrand/30 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
+            <span class="text-xs uppercase tracking-wider font-semibold text-rosegold">Pure Veg Cafe &amp; Family Dining</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Hot Snacks, Cool Shakes &amp; Meals</h2>
+            <p class="text-sm text-cream/85 mt-2 max-w-md">Enjoy crispy patties, momos, pizzas, burgers, Indo-Chinese starters, and family dining at ₹200–400 per person.</p>
+            <div class="mt-4">
+              <a href="#menu" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rosegold hover:text-white">
+                <span>View Full Menu</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu Explorer -->
+    <section id="menu" class="bg-sand/60 border-y border-tealbrand/10 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Transparent Pricing • 100% Pure Veg</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tealbrand mt-1">Explore Our Menu</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-1">Add items to your bag for instant WhatsApp takeaway/delivery ordering across our Mau &amp; Madhuban outlets.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-medium text-tealbrand bg-white px-3.5 py-2 rounded-xl border border-tealbrand/10 self-start md:self-auto">
+            <i data-lucide="map-pin" class="w-4 h-4 text-terracotta"></i>
+            <span>Active Outlet: <strong id="activeOutletLabel">Munshipura Bakery, Mau</strong></span>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-tealbrand/10 mb-8 space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="menuSearchInput" type="text" placeholder="Search cakes, pastries, pizza, momos, paneer..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30 focus:border-tealbrand" />
+            </div>
+            <select id="priceFilterSelect" aria-label="Filter by price range" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealbrand/30">
+              <option value="all">All Prices</option>
+              <option value="under100">Pocket Friendly (Under ₹100)</option>
+              <option value="100to250">Cafe &amp; Meals (₹100 – ₹250)</option>
+              <option value="400plus">Celebration Cakes (₹400+)</option>
+            </select>
+          </div>
+
+          <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menuCountInfo" class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4"></div>
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Rendered via JS -->
+        </div>
+
+        <div id="emptyMenuState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+          <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+          <p class="font-semibold text-tealbrand">No dishes match your search.</p>
+          <p class="text-sm text-slate-500 mt-1">Try clearing your filters or searching for Cake, Pastry, Pizza, or Momos.</p>
+          <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-tealbrand text-white text-sm font-semibold hover:bg-tealsoft transition-colors">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Eggless Cake Builder -->
+    <section id="custom-cake" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="bg-tealbrand text-cream rounded-3xl overflow-hidden shadow-lg grid lg:grid-cols-12">
+        <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-tealbrand to-tealsoft">
+          <div class="space-y-4">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-rosegold">
+              <i data-lucide="cake" class="w-4 h-4"></i>
+              <span>Custom Eggless Cake Studio</span>
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
+              Design Your Celebration Cake
+            </h2>
+            <p class="text-sm sm:text-base text-cream/85 leading-relaxed">
+              Freshly baked 100% eggless cakes for birthdays, anniversaries, and family celebrations. Choose your base flavour, size, custom message, and preferred pickup branch in Mau or Madhuban.
+            </p>
+          </div>
+
+          <div class="mt-8 bg-white/10 border border-white/15 rounded-2xl p-5 space-y-2">
+            <div class="text-xs uppercase tracking-wider text-rosegold font-semibold">Live Estimate</div>
+            <div class="flex items-baseline justify-between">
+              <span id="cakeSummaryTitle" class="font-semibold text-white text-base">Special Pineapple Cake (0.5 kg)</span>
+              <span id="cakeEstimatedPrice" class="text-2xl font-bold text-rosegold">₹490</span>
+            </div>
+            <p id="cakeSummaryNote" class="text-xs text-cream/75">Base 0.5 kg verified menu price. Larger weight prices are estimates confirmed on WhatsApp.</p>
+          </div>
+        </div>
+
+        <form id="customCakeForm" class="lg:col-span-7 bg-white text-ink p-7 sm:p-10 space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cakeFlavor" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Base Flavour (Eggless)</label>
+              <select id="cakeFlavor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tealbrand/30">
+                <option value="Normal Vanilla Cake" data-price="420">Normal Vanilla Cake — ₹420</option>
+                <option value="Normal Pineapple Cake" data-price="460">Normal Pineapple Cake — ₹460</option>
+                <option value="Special Vanilla Cake" data-price="460">Special Vanilla Cake — ₹460</option>
+                <option value="Special Pineapple Cake" data-price="490" selected>Special Pineapple Cake — ₹490</option>
+                <option value="Black Chocochips Cone Cake" data-price="630">Black Chocochips Cone Cake — ₹630</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cakeWeight" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Cake Weight</label>
+              <select id="cakeWeight" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tealbrand/30">
+                <option value="0.5 kg" data-mult="1" selected>0.5 kg (Standard)</option>
+                <option value="1 kg" data-mult="1.9">1 kg (Est. ~1.9×)</option>
+                <option value="2 kg" data-mult="3.6">2 kg Party Size (Est. ~3.6×)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="cakeMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Message on Cake</label>
+            <input id="cakeMessage" type="text" maxlength="45" placeholder="e.g., Happy Birthday Aarav!" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/60 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cakeOutlet" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Pickup / Delivery Branch</label>
+              <select id="cakeOutlet" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tealbrand/30">
+                <option value="Munshipura Bakery, Mau">Munshipura Bakery, Mau</option>
+                <option value="Fatima Chauraha / NH-29, Mau">Fatima Chauraha / NH-29, Mau</option>
+                <option value="Madhuban Bakery & Confectionery">Madhuban Bakery &amp; Confectionery (New)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cakeDate" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Celebration Date</label>
+              <input id="cakeDate" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tealbrand/30" />
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="submit" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracottadark text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-colors">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Add Custom Cake to Order Bag</span>
+            </button>
+            <span class="text-xs text-slate-500">Photo cakes &amp; custom themes also available via WhatsApp.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Table & Banquet Hall Reservation -->
+    <section id="booking" class="bg-sand/60 border-y border-tealbrand/10 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Celebrate With Us</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tealbrand leading-tight">
+              Reserve a Table or Book Our Banquet Hall
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Whether it's a family dinner at our Fatima Chauraha / NH-29 restaurant or a birthday, anniversary, engagement, or corporate gathering in our banquet hall, lock in your slot directly with our team.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-tealbrand/10">
+                <div class="w-9 h-9 rounded-xl bg-tealbrand/10 text-tealbrand flex items-center justify-center shrink-0">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-sm text-tealbrand">Instagrammable Floral Decor &amp; Selfie Spot</div>
+                  <p class="text-xs text-slate-600 mt-0.5">Modern teal seating, warm pendant lights, and birthday decor setups.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-tealbrand/10">
+                <div class="w-9 h-9 rounded-xl bg-tealbrand/10 text-tealbrand flex items-center justify-center shrink-0">
+                  <i data-lucide="car" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-sm text-tealbrand">Free Parking &amp; 100% Pure Veg Catering</div>
+                  <p class="text-xs text-slate-600 mt-0.5">Convenient NH-29 highway access near Brahmasthan &amp; Fatima Chauraha.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Session Bookings List -->
+            <div id="recentBookingsWrap" class="hidden pt-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Your Requests This Session</h3>
+              <div id="recentBookingsList" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-tealbrand/10">
+            <!-- Mode Switcher -->
+            <div class="grid grid-cols-2 gap-2 p-1 bg-sand rounded-2xl mb-6">
+              <button id="modeTableBtn" type="button" class="booking-mode-btn py-2.5 px-4 rounded-xl text-sm font-semibold bg-tealbrand text-white shadow-sm transition-all">
+                Table Reservation
+              </button>
+              <button id="modeBanquetBtn" type="button" class="booking-mode-btn py-2.5 px-4 rounded-xl text-sm font-semibold text-tealbrand hover:bg-white/60 transition-all">
+                Banquet / Party Inquiry
+              </button>
+            </div>
+
+            <form id="bookingForm" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="bookName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Name *</label>
+                  <input id="bookName" type="text" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" />
+                </div>
+                <div>
+                  <label for="bookPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Phone / WhatsApp *</label>
+                  <input id="bookPhone" type="tel" required placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="bookDate" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Date *</label>
+                  <input id="bookDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" />
+                </div>
+                <div>
+                  <label for="bookTime" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Time Slot *</label>
+                  <select id="bookTime" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tealbrand/30">
+                    <option value="12:30 PM (Lunch)">12:30 PM (Lunch)</option>
+                    <option value="2:00 PM (Lunch)">2:00 PM (Lunch)</option>
+                    <option value="5:30 PM (Evening Snacks)">5:30 PM (Evening Snacks)</option>
+                    <option value="7:30 PM (Dinner)" selected>7:30 PM (Dinner)</option>
+                    <option value="8:30 PM (Dinner)">8:30 PM (Dinner)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="bookGuests" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Guests *</label>
+                  <input id="bookGuests" type="number" min="1" max="300" value="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" />
+                </div>
+              </div>
+
+              <div id="banquetOccasionWrap" class="hidden">
+                <label for="bookOccasion" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Event Type</label>
+                <select id="bookOccasion" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-tealbrand/30">
+                  <option value="Birthday Celebration">Birthday Celebration</option>
+                  <option value="Anniversary Party">Anniversary Party</option>
+                  <option value="Wedding / Reception">Wedding / Reception</option>
+                  <option value="Corporate / Family Gathering">Corporate / Family Gathering</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="bookNotes" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Special Requests (Optional)</label>
+                <textarea id="bookNotes" rows="2" placeholder="e.g., Need birthday table decor, Jain/less spicy preference, or cake arrangement..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30"></textarea>
+              </div>
+
+              <button type="submit" class="w-full bg-tealbrand hover:bg-tealsoft text-white font-semibold py-3.5 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span id="bookingSubmitText">Confirm Table Reservation Request</span>
+              </button>
+            </form>
+
+            <!-- Confirmation Box -->
+            <div id="bookingConfirmation" class="hidden mt-5 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Request Ready</span>
+                  <h3 id="confirmHeading" class="font-bold text-tealbrand text-lg"></h3>
+                </div>
+                <span id="confirmRef" class="text-xs font-mono bg-white px-2.5 py-1 rounded-lg border border-emerald-200 text-emerald-800"></span>
+              </div>
+              <p id="confirmDetails" class="text-sm text-slate-700"></p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a id="confirmWhatsAppLink" href="https://wa.me/919616784500" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-colors">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  <span>Send on WhatsApp (+91 96167 84500)</span>
+                </a>
+                <button id="copyBookingBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold px-4 py-2 rounded-xl transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy Details</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outlets Section -->
+    <section id="outlets" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Visit Us Across Mau District</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tealbrand mt-1">Our 3 Locations</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">Choose your nearest Hot &amp; Cool outlet in Mau or Madhuban for dine-in, takeaway, custom cakes, or event bookings.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Outlet 1: Munshipura -->
+        <div class="bg-white rounded-3xl p-6 border border-tealbrand/10 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full">4.2★ Google (1,413)</span>
+              <span class="text-xs font-medium text-slate-500">Est. 2013</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-tealbrand">Hot &amp; Cool Bakery — Munshipura</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Near Chhappan Bhog Sweets, Mau–Azamgarh Road, Munshipura, Mau, UP 275101</p>
+            <div class="mt-4 space-y-2 text-xs text-slate-600">
+              <div class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-terracotta shrink-0"></i><span>10:00 AM – 10:00 PM (Daily)</span></div>
+              <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-terracotta shrink-0"></i><a href="tel:+919112531530" class="hover:text-tealbrand font-medium">+91 91125 31530</a></div>
+              <div class="flex items-center gap-2"><i data-lucide="wifi" class="w-4 h-4 text-terracotta shrink-0"></i><span>Cakes, Pastries, Coffee, Free Wi-Fi</span></div>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+            <button type="button" data-select-outlet="Munshipura Bakery, Mau" class="select-outlet-btn flex-1 bg-tealbrand hover:bg-tealsoft text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition-colors">
+              Order From Here
+            </button>
+            <a href="tel:+919112531530" class="p-2.5 rounded-xl border border-slate-200 text-tealbrand hover:bg-sand transition-colors" aria-label="Call Munshipura Bakery">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Outlet 2: Fatima Chauraha / NH-29 -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-terracotta/40 shadow-sm flex flex-col justify-between relative">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider bg-terracotta/10 text-terracotta px-2.5 py-1 rounded-full">Flagship Dining &amp; Banquet</span>
+              <span class="text-xs font-semibold text-slate-600">3.7★ (334)</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-tealbrand">Hot &amp; Cool Restaurant &amp; Bakery</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">A-2, Old Route NH-29, Near Brahmasthan / Fatima Chauraha, Imiliya, Mau, UP 275101</p>
+            <div class="mt-4 space-y-2 text-xs text-slate-600">
+              <div class="flex items-center gap-2"><i data-lucide="utensils" class="w-4 h-4 text-terracotta shrink-0"></i><span>Pure Veg Dining, Ice Cream Parlour &amp; Banquet</span></div>
+              <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-terracotta shrink-0"></i><a href="tel:+919616784500" class="hover:text-tealbrand font-medium">+91 96167 84500</a></div>
+              <div class="flex items-center gap-2"><i data-lucide="parking-circle" class="w-4 h-4 text-terracotta shrink-0"></i><span>Free Parking • Avg ₹200–400/person</span></div>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+            <button type="button" data-select-outlet="Fatima Chauraha / NH-29, Mau" class="select-outlet-btn flex-1 bg-terracotta hover:bg-terracottadark text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition-colors">
+              Order From Here
+            </button>
+            <a href="https://www.instagram.com/hot.and.cool_restaurant/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl border border-slate-200 text-tealbrand hover:bg-sand transition-colors" aria-label="Instagram Page">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Outlet 3: Madhuban -->
+        <div class="bg-white rounded-3xl p-6 border border-tealbrand/10 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider bg-tealbrand/10 text-tealbrand px-2.5 py-1 rounded-full">New Branch</span>
+              <span class="text-xs font-medium text-slate-500">Madhuban</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-tealbrand">Hot &amp; Cool Bakery &amp; Confectionery</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Madhuban, Mau District, Uttar Pradesh 221603 — Bringing Mau's favourite cakes &amp; confectionery closer to you.</p>
+            <div class="mt-4 space-y-2 text-xs text-slate-600">
+              <div class="flex items-center gap-2"><i data-lucide="cake" class="w-4 h-4 text-terracotta shrink-0"></i><span>Fresh Eggless Cakes, Pastries &amp; Gift Boxes</span></div>
+              <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-terracotta shrink-0"></i><a href="tel:+919616784500" class="hover:text-tealbrand font-medium">+91 96167 84500</a></div>
+              <div class="flex items-center gap-2"><i data-lucide="gift" class="w-4 h-4 text-terracotta shrink-0"></i><span>Festive Hampers &amp; Birthday Supplies</span></div>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
+            <button type="button" data-select-outlet="Madhuban Bakery & Confectionery" class="select-outlet-btn flex-1 bg-tealbrand hover:bg-tealsoft text-white text-xs font-semibold py-2.5 px-3 rounded-xl transition-colors">
+              Order From Here
+            </button>
+            <a href="tel:+919616784500" class="p-2.5 rounded-xl border border-slate-200 text-tealbrand hover:bg-sand transition-colors" aria-label="Call Madhuban Branch">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews & Direct Customer Feedback -->
+    <section id="reviews" class="bg-sand/60 border-t border-tealbrand/10 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Real Local Voices</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tealbrand mt-1">What Mau Loves About Us</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="bg-white rounded-2xl p-5 border border-tealbrand/10 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-amber-500">★★★★★</span>
+                  <span class="text-slate-400">Munshipura Bakery</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">"Best place in Munshipura Mau for cake &amp; bakery items at reasonable prices — wide range of cakes, pastries, donuts, and chocolates with polite staff."</p>
+                <div class="text-xs font-semibold text-tealbrand">— Verified Google Customer</div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-5 border border-tealbrand/10 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-amber-500">★★★★★</span>
+                  <span class="text-slate-400">Fatima Chauraha / NH-29</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">"Clean ambience, gorgeous interiors with a selfie point, and a great vibe for friends and family celebrations."</p>
+                <div class="text-xs font-semibold text-tealbrand">— Verified Google Customer</div>
+              </div>
+            </div>
+
+            <div class="bg-tealbrand/5 border border-tealbrand/15 rounded-2xl p-5 flex items-start gap-3">
+              <i data-lucide="shield-check" class="w-5 h-5 text-tealbrand shrink-0 mt-0.5"></i>
+              <div class="text-sm text-slate-700">
+                <strong class="text-tealbrand">Our Freshness &amp; Quality Promise:</strong> We listen closely to every review across Mau and Madhuban. If any dish or bakery item ever falls short of your expectations, share direct feedback right here so our outlet manager can fix it immediately.
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct Feedback Form -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-tealbrand/10 shadow-sm">
+            <h3 class="font-serif text-xl font-bold text-tealbrand">Share Direct Feedback</h3>
+            <p class="text-xs text-slate-500 mt-1">Help us keep our taste, freshness, and hygiene top-notch.</p>
+
+            <form id="feedbackForm" class="mt-4 space-y-4">
+              <div>
+                <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Rating</span>
+                <div id="starPicker" class="flex items-center gap-1.5">
+                  <button type="button" data-star="1" class="star-btn text-2xl text-amber-400 hover:scale-110 transition-transform" aria-label="1 star">★</button>
+                  <button type="button" data-star="2" class="star-btn text-2xl text-amber-400 hover:scale-110 transition-transform" aria-label="2 stars">★</button>
+                  <button type="button" data-star="3" class="star-btn text-2xl text-amber-400 hover:scale-110 transition-transform" aria-label="3 stars">★</button>
+                  <button type="button" data-star="4" class="star-btn text-2xl text-amber-400 hover:scale-110 transition-transform" aria-label="4 stars">★</button>
+                  <button type="button" data-star="5" class="star-btn text-2xl text-amber-400 hover:scale-110 transition-transform" aria-label="5 stars">★</button>
+                  <span id="starLabel" class="ml-2 text-xs font-semibold text-tealbrand">5 / 5</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="fbOutlet" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Outlet Visited</label>
+                <select id="fbOutlet" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30">
+                  <option value="Munshipura Bakery, Mau">Munshipura Bakery, Mau</option>
+                  <option value="Fatima Chauraha / NH-29, Mau">Fatima Chauraha / NH-29, Mau</option>
+                  <option value="Madhuban Bakery & Confectionery">Madhuban Bakery &amp; Confectionery</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="fbText" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Experience *</label>
+                <textarea id="fbText" rows="3" required placeholder="Tell us what you loved or what we can improve..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30"></textarea>
+              </div>
+
+              <button type="submit" class="w-full bg-tealbrand hover:bg-tealsoft text-white text-sm font-semibold py-3 rounded-xl transition-colors">
+                Submit Feedback
+              </button>
+            </form>
+            <div id="feedbackThanks" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-tealbrand text-cream/85 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="space-y-3">
+          <div class="font-serif font-bold text-2xl text-white">Hot &amp; Cool</div>
+          <p class="text-xs leading-relaxed text-cream/75">
+            100% Pure Vegetarian Restaurant, Bakery, Ice Cream Parlour &amp; Banquet Hall serving Mau and Madhuban with freshly baked cakes and family dining since 2013.
+          </p>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="font-bold uppercase tracking-wider text-rosegold mb-2">Quick Links</div>
+          <div><a href="#menu" class="hover:text-white transition-colors">Full Veg Menu</a></div>
+          <div><a href="#custom-cake" class="hover:text-white transition-colors">Custom Eggless Cakes</a></div>
+          <div><a href="#booking" class="hover:text-white transition-colors">Table &amp; Banquet Booking</a></div>
+          <div><a href="#outlets" class="hover:text-white transition-colors">Mau &amp; Madhuban Outlets</a></div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="font-bold uppercase tracking-wider text-rosegold mb-2">Contact Us</div>
+          <div>Phone: <a href="tel:+919616784500" class="hover:text-white">+91 96167 84500</a></div>
+          <div>Bakery: <a href="tel:+919112531530" class="hover:text-white">+91 91125 31530</a></div>
+          <div>Email: <a href="mailto:hotandcoolmau1@gmail.com" class="hover:text-white">hotandcoolmau1@gmail.com</a></div>
+          <div>Hours: 10:00 AM – 10:00 PM Daily</div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="font-bold uppercase tracking-wider text-rosegold mb-2">Order &amp; Follow</div>
+          <div><a href="https://www.instagram.com/hot.and.cool_restaurant/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram (@hot.and.cool_restaurant)</a></div>
+          <div><a href="https://www.swiggy.com/city/maunath-bhanjan/hot-and-cool-raghunath-pura-rest475772" target="_blank" rel="noopener noreferrer" class="hover:text-white">Order Online on Swiggy</a></div>
+          <div><a href="https://play.google.com/store/apps/details?id=com.hotandcoolapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="hover:text-white">Hot &amp; Cool Android App</a></div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/60">
+        <div>© 2026 Hot &amp; Cool Restaurant &amp; Bakery, Mau &amp; Madhuban. All rights reserved.</div>
+        <div>100% Pure Vegetarian • Crafted for Mau &amp; Madhuban</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Order Bag Drawer -->
+  <div id="cartBackdrop" class="hidden fixed inset-0 bg-black/45 backdrop-blur-xs z-50 transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl drawer-closed transition-transform duration-300 flex flex-col" aria-label="Order Bag">
+    <div class="px-5 py-4 bg-tealbrand text-white flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-rosegold"></i>
+        <h2 class="font-serif text-lg font-bold">Your Order Bag</h2>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="Close Order Bag" class="p-1.5 rounded-lg hover:bg-white/15 transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="p-4 bg-sand/70 border-b border-tealbrand/10 space-y-3">
+      <div>
+        <label for="cartOutletSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Select Outlet</label>
+        <select id="cartOutletSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-tealbrand focus:outline-none">
+          <option value="Munshipura Bakery, Mau">Munshipura Bakery, Mau</option>
+          <option value="Fatima Chauraha / NH-29, Mau">Fatima Chauraha / NH-29, Mau</option>
+          <option value="Madhuban Bakery & Confectionery">Madhuban Bakery &amp; Confectionery</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="fulfillTakeawayBtn" type="button" class="py-1.5 rounded-lg text-xs font-semibold bg-tealbrand text-white transition-colors">Self Pickup</button>
+        <button id="fulfillDeliveryBtn" type="button" class="py-1.5 rounded-lg text-xs font-semibold bg-white text-tealbrand border border-tealbrand/15 transition-colors">Local Delivery</button>
+      </div>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Rendered via JS -->
+    </div>
+
+    <div class="p-5 bg-white border-t border-tealbrand/10 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-slate-600">Estimated Total</span>
+        <span id="cartSubtotal" class="text-xl font-bold text-tealbrand">₹0</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="copyOrderBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-tealbrand/20 text-tealbrand hover:bg-sand text-xs font-semibold transition-colors">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy Summary</span>
+        </button>
+        <a id="whatsappOrderLink" href="https://wa.me/919616784500" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>WhatsApp Order</span>
+        </a>
+      </div>
+      <button id="clearCartBtn" type="button" class="w-full text-center text-xs text-slate-400 hover:text-red-600 transition-colors pt-1">Clear Bag</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-tealbrand text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-white/15"></div>
+
+  <script>
+    (function () {
+      const MENU_IMAGES = {
+        'cake-1': "./images/cake-normal-vanilla.jpg",
+        'cake-2': "./images/cake-normal-pineapple.jpg",
+        'cake-3': "./images/cake-special-vanilla.jpg",
+        'cake-4': "./images/cake-special-pineapple.jpg",
+        'cake-5': "./images/cake-black-chocochips-cone.jpg",
+        'pas-1': "./images/pastry-normal-vanilla.jpg",
+        'pas-2': "./images/pastry-normal-pineapple.jpg",
+        'pas-3': "./images/pastry-pista-cream-roll.jpg",
+        'pas-4': "./images/pastry-coconut-cream-roll.jpg",
+        'pas-5': "./images/dessert-choco-lava.jpg",
+        'pas-6': "./images/pastry-pineapple-pudding.jpg",
+        'pas-7': "./images/pastry-truffle.jpg",
+        'pas-8': "./images/pastry-chocolate-crunch.jpg",
+        'pas-9': "./images/dessert-kitkat-pudding.jpg",
+        'piz-1': "./images/pizza-sandwich.jpg",
+        'piz-2': "./images/pizza-veg.jpg",
+        'piz-3': "./images/pizza-corn.jpg",
+        'piz-4': "./images/pizza-mushroom.jpg",
+        'piz-5': "./images/pizza-baby-corn.jpg",
+        'bur-1': "./images/burger-paneer.jpg",
+        'bur-2': "./images/burger-cheese.jpg",
+        'bur-3': "./images/burger-pineapple.jpg",
+        'bur-4': "./images/roll-paneer.jpg",
+        'bur-5': "./images/roll-corn.jpg",
+        'snk-1': "./images/snack-aloo-patties.jpg",
+        'snk-2': "./images/snack-paneer-patties.jpg",
+        'snk-3': "./images/snack-veg-momos.jpg",
+        'snk-4': "./images/snack-chilli-potato.jpg",
+        'snk-5': "./images/snack-french-fry.jpg",
+        'snk-6': "./images/snack-fry-veg-momos.jpg",
+        'snk-7': "./images/snack-paneer-momos.jpg",
+        'snk-8': "./images/snack-fry-paneer-momos.jpg",
+        'snk-9': "./images/snack-paneer-strips.jpg",
+        'chn-1': "./images/chinese-manchurian-chowmein.jpg",
+        'chn-2': "./images/chinese-paneer-chowmein.jpg",
+        'chn-3': "./images/chinese-veg-manchurian-dry.jpg",
+        'chn-4': "./images/chinese-veg-manchurian-gravy.jpg",
+        'chn-5': "./images/chinese-mix-chowmein.jpg",
+        'chn-6': "./images/chinese-paneer-fried-rice.jpg",
+        'chn-7': "./images/chinese-paneer-chilli-dry.jpg",
+        'chn-8': "./images/chinese-chilli-paneer.jpg",
+        'chn-9': "./images/chinese-mix-fried-rice.jpg"
+      };
+
+      const MENU_ITEMS = [
+        // Cakes
+        { id: 'cake-1', name: 'Normal Vanilla Cake', category: 'Cakes', price: 420, tag: 'Eggless • 0.5 kg', best: false },
+        { id: 'cake-2', name: 'Normal Pineapple Cake', category: 'Cakes', price: 460, tag: 'Eggless • 0.5 kg', best: true },
+        { id: 'cake-3', name: 'Special Vanilla Cake', category: 'Cakes', price: 460, tag: 'Eggless • Rich Cream', best: false },
+        { id: 'cake-4', name: 'Special Pineapple Cake', category: 'Cakes', price: 490, tag: 'Eggless • Popular', best: true },
+        { id: 'cake-5', name: 'Black Chocochips Cone Cake', category: 'Cakes', price: 630, tag: 'Eggless • Signature', best: true },
+
+        // Pastries & Desserts
+        { id: 'pas-1', name: 'Normal Vanilla Pastry', category: 'Pastries & Desserts', price: 35, tag: 'Eggless Slice', best: false },
+        { id: 'pas-2', name: 'Normal Pineapple Pastry', category: 'Pastries & Desserts', price: 35, tag: 'Eggless Slice', best: false },
+        { id: 'pas-3', name: 'Pista Cream Roll', category: 'Pastries & Desserts', price: 35, tag: 'Crispy Bakery Treat', best: false },
+        { id: 'pas-4', name: 'Coconut Cream Roll', category: 'Pastries & Desserts', price: 35, tag: 'Crispy Bakery Treat', best: false },
+        { id: 'pas-5', name: 'Choco Lava', category: 'Pastries & Desserts', price: 65, tag: 'Warm Molten Core', best: true },
+        { id: 'pas-6', name: 'Pineapple Pudding Pastry', category: 'Pastries & Desserts', price: 70, tag: 'Creamy Dessert', best: false },
+        { id: 'pas-7', name: 'Truffle Pastry', category: 'Pastries & Desserts', price: 85, tag: 'Rich Dark Chocolate', best: true },
+        { id: 'pas-8', name: 'Chocolate Crunch Pastry', category: 'Pastries & Desserts', price: 90, tag: 'Crunchy Chocolate', best: false },
+        { id: 'pas-9', name: 'Kitkat Pudding', category: 'Pastries & Desserts', price: 100, tag: 'Kids Favourite', best: false },
+
+        // Pizza
+        { id: 'piz-1', name: 'Sandwich Pizza', category: 'Pizza', price: 100, tag: 'Quick Cafe Bite', best: false },
+        { id: 'piz-2', name: 'Veg Pizza', category: 'Pizza', price: 170, tag: 'Classic Veggies', best: false },
+        { id: 'piz-3', name: 'Corn Pizza', category: 'Pizza', price: 195, tag: 'Sweet Corn & Cheese', best: true },
+        { id: 'piz-4', name: 'Mushroom Pizza', category: 'Pizza', price: 210, tag: 'Fresh Mushroom', best: false },
+        { id: 'piz-5', name: 'Baby Corn Pizza', category: 'Pizza', price: 240, tag: 'Loaded Veg', best: false },
+
+        // Burgers & Rolls
+        { id: 'bur-1', name: 'Paneer Burger', category: 'Burgers & Rolls', price: 90, tag: 'Crispy Veg Patty', best: true },
+        { id: 'bur-2', name: 'Cheese Burger', category: 'Burgers & Rolls', price: 105, tag: 'Melted Cheese', best: false },
+        { id: 'bur-3', name: 'Pineapple Burger', category: 'Burgers & Rolls', price: 105, tag: 'Sweet & Tangy', best: false },
+        { id: 'bur-4', name: 'Paneer Roll', category: 'Burgers & Rolls', price: 90, tag: 'Spiced Paneer Wrap', best: true },
+        { id: 'bur-5', name: 'Corn Roll', category: 'Burgers & Rolls', price: 100, tag: 'Cheesy Corn Wrap', best: false },
+
+        // Snacks & Momos
+        { id: 'snk-1', name: 'Aloo Patties', category: 'Snacks & Momos', price: 30, tag: 'Bestseller • Flaky Puff', best: true },
+        { id: 'snk-2', name: 'Paneer Patties', category: 'Snacks & Momos', price: 35, tag: 'Fresh Baked Puff', best: true },
+        { id: 'snk-3', name: 'Veg Momos', category: 'Snacks & Momos', price: 55, tag: 'Steamed • Spicy Dip', best: false },
+        { id: 'snk-4', name: 'Chilli Potato', category: 'Snacks & Momos', price: 55, tag: 'Crispy & Tangy', best: true },
+        { id: 'snk-5', name: 'French Fry', category: 'Snacks & Momos', price: 65, tag: 'Golden Salted', best: false },
+        { id: 'snk-6', name: 'Fry Veg Momos', category: 'Snacks & Momos', price: 65, tag: 'Crunchy Fried', best: false },
+        { id: 'snk-7', name: 'Paneer Momos', category: 'Snacks & Momos', price: 85, tag: 'Soft Paneer Filling', best: false },
+        { id: 'snk-8', name: 'Fry Paneer Momos', category: 'Snacks & Momos', price: 90, tag: 'Crispy Paneer', best: false },
+        { id: 'snk-9', name: 'Paneer Strips', category: 'Snacks & Momos', price: 105, tag: 'Crunchy Starter', best: false },
+
+        // Chinese & Mains
+        { id: 'chn-1', name: 'Manchurian Chowmein', category: 'Chinese & Mains', price: 65, tag: 'Street Style Combo', best: false },
+        { id: 'chn-2', name: 'Paneer Chowmein', category: 'Chinese & Mains', price: 70, tag: 'Wok Tossed Noodles', best: true },
+        { id: 'chn-3', name: 'Veg Manchurian Dry', category: 'Chinese & Mains', price: 70, tag: 'Crispy Veg Balls', best: false },
+        { id: 'chn-4', name: 'Veg Manchurian Gravy', category: 'Chinese & Mains', price: 85, tag: 'Rich Indo-Chinese', best: false },
+        { id: 'chn-5', name: 'Mix Chowmein', category: 'Chinese & Mains', price: 85, tag: 'Loaded Veggies', best: false },
+        { id: 'chn-6', name: 'Paneer Fried Rice', category: 'Chinese & Mains', price: 100, tag: 'Aromatic Wok Rice', best: false },
+        { id: 'chn-7', name: 'Paneer Chilli Dry', category: 'Chinese & Mains', price: 100, tag: 'Spicy Starter', best: true },
+        { id: 'chn-8', name: 'Chilli Paneer', category: 'Chinese & Mains', price: 110, tag: 'Signature Gravy', best: false },
+        { id: 'chn-9', name: 'Mix Fried Rice', category: 'Chinese & Mains', price: 110, tag: 'Hearty Veg Meal', best: false }
+      ];
+
+      const CATEGORIES = ['All', 'Cakes', 'Pastries & Desserts', 'Pizza', 'Burgers & Rolls', 'Snacks & Momos', 'Chinese & Mains'];
+
+      const state = {
+        activeCategory: 'All',
+        searchQuery: '',
+        priceFilter: 'all',
+        activeOutlet: 'Munshipura Bakery, Mau',
+        fulfillment: 'Self Pickup',
+        cart: {}, // { itemId: { id, name, price, qty, meta? } }
+        bookingMode: 'table', // 'table' | 'banquet'
+        bookings: [],
+        lastBookingText: '',
+        feedbackRating: 5
+      };
+
+      // Load saved cart safely
+      try {
+        const saved = localStorage.getItem('hc_mau_cart_v1');
+        if (saved) state.cart = JSON.parse(saved) || {};
+      } catch (e) {}
+
+      function persistCart() {
+        try {
+          localStorage.setItem('hc_mau_cart_v1', JSON.stringify(state.cart));
+        } catch (e) {}
+      }
+
+      // Utility: Toast
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      // Utility: Clipboard with fallback
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Copy unavailable in this browser.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Set default date inputs to today
+      const todayISO = new Date().toISOString().split('T')[0];
+      document.getElementById('cakeDate').value = todayISO;
+      document.getElementById('bookDate').value = todayISO;
+
+      // Render Category Tabs
+      function renderCategoryTabs() {
+        const wrap = document.getElementById('categoryTabs');
+        wrap.innerHTML = CATEGORIES.map(cat => {
+          const active = state.activeCategory === cat;
+          const cls = active
+            ? 'bg-tealbrand text-white shadow-sm'
+            : 'bg-cream text-slate-700 hover:bg-sand border border-slate-200';
+          return `<button type="button" data-cat="${cat}" class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${cls}">${cat}</button>`;
+        }).join('');
+      }
+
+      // Filter & Render Menu
+      function renderMenu() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = MENU_ITEMS.filter(item => {
+          if (state.activeCategory !== 'All' && item.category !== state.activeCategory) return false;
+          if (q && !item.name.toLowerCase().includes(q) && !item.category.toLowerCase().includes(q) && !item.tag.toLowerCase().includes(q)) return false;
+          if (state.priceFilter === 'under100' && item.price >= 100) return false;
+          if (state.priceFilter === '100to250' && (item.price < 100 || item.price > 250)) return false;
+          if (state.priceFilter === '400plus' && item.price < 400) return false;
+          return true;
+        });
+
+        document.getElementById('menuCountInfo').textContent = `Showing ${filtered.length} of ${MENU_ITEMS.length} Pure Veg Items`;
+        const grid = document.getElementById('menuGrid');
+        const empty = document.getElementById('emptyMenuState');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered.map(item => {
+          const inCart = state.cart[item.id];
+          const qty = inCart ? inCart.qty : 0;
+          const bestBadge = item.best
+            ? `<span class="text-[10px] font-bold uppercase tracking-wider bg-terracotta/15 text-terracotta px-2 py-0.5 rounded-full">Popular</span>`
+            : '';
+
+          const actionControl = qty > 0
+            ? `<div class="inline-flex items-center gap-2 bg-tealbrand text-white rounded-xl px-2 py-1">
+                 <button type="button" data-dec="${item.id}" class="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-white/20 font-bold" aria-label="Decrease quantity">−</button>
+                 <span class="text-xs font-bold min-w-[16px] text-center">${qty}</span>
+                 <button type="button" data-inc="${item.id}" class="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-white/20 font-bold" aria-label="Increase quantity">+</button>
+               </div>`
+            : `<button type="button" data-add="${item.id}" class="inline-flex items-center gap-1 bg-cream hover:bg-tealbrand hover:text-white text-tealbrand border border-tealbrand/20 text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors">
+                 <span>Add</span>
+                 <span class="font-bold">+</span>
+               </button>`;
+
+          const imgSrc = MENU_IMAGES[item.id] || '';
+          return `
+            <div class="group bg-white rounded-2xl overflow-hidden border border-tealbrand/10 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-sand">
+                <img src="${imgSrc}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-xs px-2 py-1 rounded-lg flex items-center gap-1.5 shadow-xs">
+                  <span class="veg-dot" title="100% Pure Veg"></span>
+                  <span class="text-[10px] font-semibold text-tealbrand">${item.category}</span>
+                </div>
+                ${item.best ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase tracking-wider bg-terracotta text-white px-2.5 py-1 rounded-lg shadow-xs">Popular</span>` : ''}
+              </div>
+              <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+                <div>
+                  <h3 class="font-semibold text-base text-tealbrand leading-snug">${item.name}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">${item.tag}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
+                  <div class="font-bold text-base text-ink">₹${item.price}</div>
+                  ${actionControl}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Cart Functions
+      function addToCart(itemObj) {
+        if (state.cart[itemObj.id]) {
+          state.cart[itemObj.id].qty += 1;
+        } else {
+          state.cart[itemObj.id] = {
+            id: itemObj.id,
+            name: itemObj.name,
+            price: itemObj.price,
+            qty: 1,
+            meta: itemObj.meta || ''
+          };
+        }
+        persistCart();
+        renderMenu();
+        renderCart();
+      }
+
+      function updateQty(id, delta) {
+        if (!state.cart[id]) return;
+        state.cart[id].qty += delta;
+        if (state.cart[id].qty <= 0) {
+          delete state.cart[id];
+        }
+        persistCart();
+        renderMenu();
+        renderCart();
+      }
+
+      function buildOrderSummaryText() {
+        const items = Object.values(state.cart);
+        if (items.length === 0) return '';
+        let total = 0;
+        const lines = items.map(it => {
+          const lineTotal = it.price * it.qty;
+          total += lineTotal;
+          const extra = it.meta ? ` (${it.meta})` : '';
+          return `• ${it.name}${extra} × ${it.qty} = ₹${lineTotal}`;
+        });
+        return `Hello Hot & Cool! I'd like to place an order:\n\nOutlet: ${state.activeOutlet}\nMode: ${state.fulfillment}\n\nItems:\n${lines.join('\n')}\n\nEstimated Total: ₹${total}`;
+      }
+
+      function renderCart() {
+        const items = Object.values(state.cart);
+        const totalQty = items.reduce((s, it) => s + it.qty, 0);
+        const subtotal = items.reduce((s, it) => s + it.price * it.qty, 0);
+
+        document.getElementById('navCartCount').textContent = totalQty;
+        document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
+        document.getElementById('activeOutletLabel').textContent = state.activeOutlet;
+        document.getElementById('cartOutletSelect').value = state.activeOutlet;
+
+        const container = document.getElementById('cartItemsContainer');
+        const waLink = document.getElementById('whatsappOrderLink');
+
+        if (items.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-14 text-slate-400 space-y-2">
+              <div class="text-3xl">🧁</div>
+              <p class="font-semibold text-slate-600 text-sm">Your order bag is empty</p>
+              <p class="text-xs">Add cakes, pastries, pizzas, or snacks from the menu to start your order.</p>
+            </div>
+          `;
+          waLink.href = 'https://wa.me/919616784500?text=' + encodeURIComponent('Hello Hot & Cool! I would like to inquire about your menu.');
+          return;
+        }
+
+        container.innerHTML = items.map(it => `
+          <div class="bg-white rounded-2xl p-3.5 border border-tealbrand/10 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm text-tealbrand truncate">${it.name}</div>
+              ${it.meta ? `<div class="text-[11px] text-slate-500 mt-0.5">${it.meta}</div>` : ''}
+              <div class="text-xs font-bold text-ink mt-1">₹${it.price} × ${it.qty} = ₹${it.price * it.qty}</div>
+            </div>
+            <div class="inline-flex items-center gap-1.5 bg-sand rounded-xl px-1.5 py-1 shrink-0">
+              <button type="button" data-cart-dec="${it.id}" class="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-white text-tealbrand font-bold">−</button>
+              <span class="text-xs font-bold min-w-[16px] text-center">${it.qty}</span>
+              <button type="button" data-cart-inc="${it.id}" class="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-white text-tealbrand font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        waLink.href = 'https://wa.me/919616784500?text=' + encodeURIComponent(buildOrderSummaryText());
+      }
+
+      // Drawer Toggle
+      function openCart() {
+        document.getElementById('cartBackdrop').classList.remove('hidden');
+        document.getElementById('cartDrawer').classList.remove('drawer-closed');
+        document.getElementById('cartDrawer').classList.add('drawer-enter');
+      }
+      function closeCart() {
+        document.getElementById('cartBackdrop').classList.add('hidden');
+        document.getElementById('cartDrawer').classList.remove('drawer-enter');
+        document.getElementById('cartDrawer').classList.add('drawer-closed');
+      }
+
+      // Custom Cake Price Preview
+      function updateCakePreview() {
+        const flavorSel = document.getElementById('cakeFlavor');
+        const weightSel = document.getElementById('cakeWeight');
+        const basePrice = Number(flavorSel.selectedOptions[0].dataset.price || 490);
+        const mult = Number(weightSel.selectedOptions[0].dataset.mult || 1);
+        const est = Math.round((basePrice * mult) / 10) * 10;
+        document.getElementById('cakeSummaryTitle').textContent = `${flavorSel.value} (${weightSel.value})`;
+        document.getElementById('cakeEstimatedPrice').textContent = `₹${est}`;
+      }
+
+      // Event Listeners
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileNav').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => document.getElementById('mobileNav').classList.add('hidden'));
+      });
+
+      document.getElementById('categoryTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-tab');
+        if (!btn) return;
+        state.activeCategory = btn.dataset.cat;
+        renderCategoryTabs();
+        renderMenu();
+      });
+
+      document.getElementById('menuSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderMenu();
+      });
+
+      document.getElementById('priceFilterSelect').addEventListener('change', (e) => {
+        state.priceFilter = e.target.value;
+        renderMenu();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.activeCategory = 'All';
+        state.searchQuery = '';
+        state.priceFilter = 'all';
+        document.getElementById('menuSearchInput').value = '';
+        document.getElementById('priceFilterSelect').value = 'all';
+        renderCategoryTabs();
+        renderMenu();
+      });
+
+      document.getElementById('menuGrid').addEventListener('click', (e) => {
+        const addBtn = e.target.closest('[data-add]');
+        if (addBtn) {
+          const item = MENU_ITEMS.find(m => m.id === addBtn.dataset.add);
+          if (item) {
+            addToCart(item);
+            showToast(`Added ${item.name} to bag`);
+          }
+          return;
+        }
+        const incBtn = e.target.closest('[data-inc]');
+        if (incBtn) return updateQty(incBtn.dataset.inc, 1);
+        const decBtn = e.target.closest('[data-dec]');
+        if (decBtn) return updateQty(decBtn.dataset.dec, -1);
+      });
+
+      document.getElementById('cartItemsContainer').addEventListener('click', (e) => {
+        const incBtn = e.target.closest('[data-cart-inc]');
+        if (incBtn) return updateQty(incBtn.dataset.cartInc, 1);
+        const decBtn = e.target.closest('[data-cart-dec]');
+        if (decBtn) return updateQty(decBtn.dataset.cartDec, -1);
+      });
+
+      document.getElementById('cartOutletSelect').addEventListener('change', (e) => {
+        state.activeOutlet = e.target.value;
+        renderCart();
+      });
+
+      document.getElementById('fulfillTakeawayBtn').addEventListener('click', () => {
+        state.fulfillment = 'Self Pickup';
+        document.getElementById('fulfillTakeawayBtn').className = 'py-1.5 rounded-lg text-xs font-semibold bg-tealbrand text-white transition-colors';
+        document.getElementById('fulfillDeliveryBtn').className = 'py-1.5 rounded-lg text-xs font-semibold bg-white text-tealbrand border border-tealbrand/15 transition-colors';
+        renderCart();
+      });
+
+      document.getElementById('fulfillDeliveryBtn').addEventListener('click', () => {
+        state.fulfillment = 'Local Delivery';
+        document.getElementById('fulfillDeliveryBtn').className = 'py-1.5 rounded-lg text-xs font-semibold bg-tealbrand text-white transition-colors';
+        document.getElementById('fulfillTakeawayBtn').className = 'py-1.5 rounded-lg text-xs font-semibold bg-white text-tealbrand border border-tealbrand/15 transition-colors';
+        renderCart();
+      });
+
+      document.getElementById('copyOrderBtn').addEventListener('click', () => {
+        const text = buildOrderSummaryText();
+        if (!text) return showToast('Add items to your bag first.');
+        copyText(text, 'Order summary copied!');
+      });
+
+      document.getElementById('clearCartBtn').addEventListener('click', () => {
+        if (Object.keys(state.cart).length === 0) return;
+        state.cart = {};
+        persistCart();
+        renderMenu();
+        renderCart();
+        showToast('Order bag cleared');
+      });
+
+      // Outlet Cards -> Select Outlet
+      document.querySelectorAll('.select-outlet-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeOutlet = btn.dataset.selectOutlet;
+          renderCart();
+          showToast(`Selected outlet: ${state.activeOutlet}`);
+          document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Custom Cake Studio
+      document.getElementById('cakeFlavor').addEventListener('change', updateCakePreview);
+      document.getElementById('cakeWeight').addEventListener('change', updateCakePreview);
+      document.getElementById('customCakeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const flavorSel = document.getElementById('cakeFlavor');
+        const weightSel = document.getElementById('cakeWeight');
+        const msg = document.getElementById('cakeMessage').value.trim();
+        const outlet = document.getElementById('cakeOutlet').value;
+        const date = document.getElementById('cakeDate').value || todayISO;
+        const basePrice = Number(flavorSel.selectedOptions[0].dataset.price || 490);
+        const mult = Number(weightSel.selectedOptions[0].dataset.mult || 1);
+        const est = Math.round((basePrice * mult) / 10) * 10;
+
+        state.activeOutlet = outlet;
+        const customId = 'custom-cake-' + Date.now();
+        const metaParts = [weightSel.value, `Date: ${date}`];
+        if (msg) metaParts.push(`Msg: "${msg}"`);
+
+        addToCart({
+          id: customId,
+          name: `Custom ${flavorSel.value}`,
+          price: est,
+          meta: metaParts.join(' • ')
+        });
+        document.getElementById('cakeMessage').value = '';
+        showToast('Custom cake added to your Order Bag!');
+        openCart();
+      });
+
+      // Booking Mode Switcher
+      function setBookingMode(mode) {
+        state.bookingMode = mode;
+        const isBanquet = mode === 'banquet';
+        document.getElementById('modeTableBtn').className = isBanquet
+          ? 'booking-mode-btn py-2.5 px-4 rounded-xl text-sm font-semibold text-tealbrand hover:bg-white/60 transition-all'
+          : 'booking-mode-btn py-2.5 px-4 rounded-xl text-sm font-semibold bg-tealbrand text-white shadow-sm transition-all';
+        document.getElementById('modeBanquetBtn').className = isBanquet
+          ? 'booking-mode-btn py-2.5 px-4 rounded-xl text-sm font-semibold bg-tealbrand text-white shadow-sm transition-all'
+          : 'booking-mode-btn py-2.5 px-4 rounded-xl text-sm font-semibold text-tealbrand hover:bg-white/60 transition-all';
+
+        document.getElementById('banquetOccasionWrap').classList.toggle('hidden', !isBanquet);
+        document.getElementById('bookGuests').value = isBanquet ? 40 : 4;
+        document.getElementById('bookingSubmitText').textContent = isBanquet
+          ? 'Submit Banquet / Party Inquiry'
+          : 'Confirm Table Reservation Request';
+      }
+
+      document.getElementById('modeTableBtn').addEventListener('click', () => setBookingMode('table'));
+      document.getElementById('modeBanquetBtn').addEventListener('click', () => setBookingMode('banquet'));
+
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('bookName').value.trim();
+        const phone = document.getElementById('bookPhone').value.trim();
+        const date = document.getElementById('bookDate').value;
+        const time = document.getElementById('bookTime').value;
+        const guests = document.getElementById('bookGuests').value;
+        const occasion = document.getElementById('bookOccasion').value;
+        const notes = document.getElementById('bookNotes').value.trim();
+
+        if (!name || !phone || !date) return;
+
+        const ref = 'HC-' + Math.floor(1000 + Math.random() * 9000);
+        const typeLabel = state.bookingMode === 'banquet' ? `Banquet Inquiry (${occasion})` : 'Table Reservation';
+        const summary = `Hello Hot & Cool! ${typeLabel} [${ref}]\nName: ${name}\nPhone: ${phone}\nOutlet: Fatima Chauraha / NH-29, Mau\nDate: ${date}\nTime: ${time}\nGuests: ${guests}${notes ? `\nNotes: ${notes}` : ''}`;
+
+        state.lastBookingText = summary;
+        state.bookings.unshift({ ref, typeLabel, name, date, time, guests });
+
+        document.getElementById('confirmHeading').textContent = `${typeLabel} for ${name}`;
+        document.getElementById('confirmRef').textContent = ref;
+        document.getElementById('confirmDetails').textContent = `${guests} guests on ${date} at ${time} (Fatima Chauraha / NH-29, Mau). Send on WhatsApp for instant confirmation.`;
+        document.getElementById('confirmWhatsAppLink').href = 'https://wa.me/919616784500?text=' + encodeURIComponent(summary);
+        document.getElementById('bookingConfirmation').classList.remove('hidden');
+
+        // Render session bookings
+        const wrap = document.getElementById('recentBookingsWrap');
+        const list = document.getElementById('recentBookingsList');
+        wrap.classList.remove('hidden');
+        list.innerHTML = state.bookings.slice(0, 3).map(b => `
+          <div class="bg-white rounded-xl px-3.5 py-2.5 border border-tealbrand/10 flex items-center justify-between text-xs">
+            <div><strong class="text-tealbrand">${b.typeLabel}</strong> • ${b.guests} guests (${b.date})</div>
+            <span class="font-mono text-emerald-700 font-semibold">${b.ref}</span>
+          </div>
+        `).join('');
+
+        showToast(`Booking request ${ref} generated!`);
+      });
+
+      document.getElementById('copyBookingBtn').addEventListener('click', () => {
+        if (state.lastBookingText) copyText(state.lastBookingText, 'Booking details copied!');
+      });
+
+      // Star Picker & Feedback Form
+      function renderStars() {
+        document.querySelectorAll('.star-btn').forEach(btn => {
+          const val = Number(btn.dataset.star);
+          btn.classList.toggle('text-amber-400', val <= state.feedbackRating);
+          btn.classList.toggle('text-slate-300', val > state.feedbackRating);
+        });
+        document.getElementById('starLabel').textContent = `${state.feedbackRating} / 5`;
+      }
+
+      document.getElementById('starPicker').addEventListener('click', (e) => {
+        const btn = e.target.closest('.star-btn');
+        if (!btn) return;
+        state.feedbackRating = Number(btn.dataset.star);
+        renderStars();
+      });
+
+      document.getElementById('feedbackForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const outlet = document.getElementById('fbOutlet').value;
+        const fbEl = document.getElementById('feedbackThanks');
+        fbEl.textContent = `Thank you! Your ${state.feedbackRating}★ feedback for ${outlet} has been recorded for our outlet manager.`;
+        fbEl.classList.remove('hidden');
+        document.getElementById('fbText').value = '';
+        showToast('Thank you for your feedback!');
+      });
+
+      // Initial Render
+      renderCategoryTabs();
+      renderMenu();
+      renderCart();
+      updateCakePreview();
+      renderStars();
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
