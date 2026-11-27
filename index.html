@@ -69,6 +69,12 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+    @media (max-width: 639px) {
+      input, select, textarea { font-size: 16px !important; }
+      body { padding-bottom: 68px; }
+      button, a.btn-tap { touch-action: manipulation; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-terracotta/20 selection:text-tealbrand">
@@ -90,12 +96,12 @@
 
   <!-- Sticky Navbar -->
   <header class="sticky top-0 z-40 glass-nav border-b border-tealbrand/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3 group shrink-0">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
         <img src="./images/logo.jpg" alt="Hot &amp; Cool Bakery official logo" class="w-11 h-11 rounded-full object-cover ring-2 ring-terracotta shadow-sm" />
         <div class="leading-tight">
-          <div class="font-serif font-bold text-lg text-tealbrand tracking-tight">Hot &amp; Cool</div>
-          <div class="text-[11px] text-slate-500 font-medium">Restaurant • Bakery • Banquet</div>
+          <div class="font-serif font-bold text-base sm:text-lg text-tealbrand tracking-tight whitespace-nowrap">Hot &amp; Cool</div>
+          <div class="hidden sm:block text-[11px] text-slate-500 font-medium">Restaurant • Bakery • Banquet</div>
         </div>
       </a>
 
@@ -107,13 +113,13 @@
         <a href="#reviews" class="hover:text-terracotta transition-colors">Reviews</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-2 bg-tealbrand hover:bg-tealsoft text-cream px-3.5 py-2 rounded-xl text-sm font-semibold shadow-sm transition-all">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-2 bg-tealbrand hover:bg-tealsoft text-cream px-3 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all">
           <i data-lucide="shopping-bag" class="w-4 h-4"></i>
           <span>Order Bag</span>
           <span id="navCartCount" class="bg-terracotta text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
         </button>
-        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl border border-tealbrand/15 text-tealbrand hover:bg-sand transition-colors">
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-tealbrand/15 text-tealbrand hover:bg-sand transition-colors">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -137,12 +143,12 @@
         <div class="absolute inset-0 bg-gradient-to-r from-tealbrand/95 via-tealbrand/80 to-tealbrand/45"></div>
       </div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-20 lg:py-24">
         <!-- Official brand logo (highlighted) -->
         <div class="flex justify-center mb-8 lg:mb-0 lg:absolute lg:right-8 lg:top-1/2 lg:-translate-y-1/2">
-          <img src="./images/logo.jpg" alt="Hot &amp; Cool Bakery official logo" class="w-48 h-48 sm:w-60 sm:h-60 lg:w-80 lg:h-80 rounded-full object-cover ring-4 ring-white/90 shadow-2xl shadow-black/40" />
+          <img src="./images/logo.jpg" alt="Hot &amp; Cool Bakery official logo" class="w-40 h-40 sm:w-60 sm:h-60 lg:w-80 lg:h-80 rounded-full object-cover ring-4 ring-white/90 shadow-2xl shadow-black/40" />
         </div>
-        <div class="max-w-2xl space-y-6">
+        <div class="max-w-2xl space-y-5 sm:space-y-6">
           <div class="inline-flex flex-wrap items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-rosegold">
             <span class="veg-dot bg-white"></span>
             <span>100% Pure Vegetarian</span>
@@ -158,12 +164,12 @@
             Handcrafted eggless celebration cakes, warm cafe snacks, pure-veg family dining, ice cream parlour, and an elegant banquet hall — serving fresh flavours across Munshipura, Fatima Chauraha (NH-29), and our new Madhuban branch.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#menu" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracottadark text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-black/15 transition-all">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-2">
+            <a href="#menu" class="justify-center inline-flex items-center gap-2 bg-terracotta hover:bg-terracottadark text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-black/15 transition-all">
               <i data-lucide="utensils" class="w-4 h-4"></i>
               <span>Browse Menu &amp; Order</span>
             </a>
-            <a href="#booking" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-6 py-3.5 rounded-xl backdrop-blur-sm transition-all">
+            <a href="#booking" class="justify-center inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-6 py-3.5 rounded-xl backdrop-blur-sm transition-all">
               <i data-lucide="calendar-heart" class="w-4 h-4"></i>
               <span>Book Table / Banquet</span>
             </a>
@@ -175,7 +181,7 @@
         </div>
 
         <!-- Verified Trust Metrics Strip -->
-        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
+        <div class="mt-8 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
           <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
             <div class="text-2xl sm:text-3xl font-bold text-white">4.2★</div>
             <div class="text-xs sm:text-sm text-cream/80 mt-0.5">Munshipura Bakery (1,413 Google Reviews)</div>
@@ -268,7 +274,7 @@
 
         <!-- Menu Grid -->
         <div id="menuCountInfo" class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4"></div>
-        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div id="menuGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
           <!-- Rendered via JS -->
         </div>
 
@@ -756,7 +762,12 @@
   </aside>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-tealbrand text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-white/15"></div>
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-cream/95 backdrop-blur border-t border-tealbrand/15 grid grid-cols-3 gap-2 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]" aria-label="Quick actions">
+    <a href="tel:+919616784500" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-tealbrand text-[11px] font-semibold"><i data-lucide="phone" class="w-5 h-5"></i>Call</a>
+    <a href="#menu" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 bg-terracotta text-white text-[11px] font-semibold"><i data-lucide="utensils" class="w-5 h-5"></i>Order</a>
+    <a href="#booking" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-tealbrand text-[11px] font-semibold"><i data-lucide="calendar-heart" class="w-5 h-5"></i>Book</a>
+  </nav>
+  <div id="toast" class="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-tealbrand text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-white/15"></div>
 
   <script>
     (function () {
@@ -935,7 +946,7 @@
           const cls = active
             ? 'bg-tealbrand text-white shadow-sm'
             : 'bg-cream text-slate-700 hover:bg-sand border border-slate-200';
-          return `<button type="button" data-cat="${cat}" class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${cls}">${cat}</button>`;
+          return `<button type="button" data-cat="${cat}" class="cat-tab shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${cls}">${cat}</button>`;
         }).join('');
       }
 
@@ -970,12 +981,12 @@
             : '';
 
           const actionControl = qty > 0
-            ? `<div class="inline-flex items-center gap-2 bg-tealbrand text-white rounded-xl px-2 py-1">
-                 <button type="button" data-dec="${item.id}" class="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-white/20 font-bold" aria-label="Decrease quantity">−</button>
+            ? `<div class="inline-flex items-center justify-between gap-2 bg-tealbrand text-white rounded-xl px-2 py-1">
+                 <button type="button" data-dec="${item.id}" class="w-8 h-8 sm:w-6 sm:h-6 flex items-center justify-center rounded-lg hover:bg-white/20 font-bold" aria-label="Decrease quantity">−</button>
                  <span class="text-xs font-bold min-w-[16px] text-center">${qty}</span>
-                 <button type="button" data-inc="${item.id}" class="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-white/20 font-bold" aria-label="Increase quantity">+</button>
+                 <button type="button" data-inc="${item.id}" class="w-8 h-8 sm:w-6 sm:h-6 flex items-center justify-center rounded-lg hover:bg-white/20 font-bold" aria-label="Increase quantity">+</button>
                </div>`
-            : `<button type="button" data-add="${item.id}" class="inline-flex items-center gap-1 bg-cream hover:bg-tealbrand hover:text-white text-tealbrand border border-tealbrand/20 text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors">
+            : `<button type="button" data-add="${item.id}" class="inline-flex items-center justify-center gap-1 bg-cream hover:bg-tealbrand hover:text-white text-tealbrand border border-tealbrand/20 text-sm sm:text-xs font-semibold px-3.5 py-2.5 sm:py-2 rounded-xl transition-colors">
                  <span>Add</span>
                  <span class="font-bold">+</span>
                </button>`;
@@ -983,20 +994,20 @@
           const imgSrc = MENU_IMAGES[item.id] || '';
           return `
             <div class="group bg-white rounded-2xl overflow-hidden border border-tealbrand/10 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
-              <div class="relative aspect-[4/3] w-full overflow-hidden bg-sand">
+              <div class="relative aspect-square sm:aspect-[4/3] w-full overflow-hidden bg-sand">
                 <img src="${imgSrc}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                <div class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-xs px-2 py-1 rounded-lg flex items-center gap-1.5 shadow-xs">
+                <div class="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 bg-white/95 backdrop-blur-xs px-1.5 sm:px-2 py-1 rounded-lg flex items-center gap-1 sm:gap-1.5 shadow-xs max-w-[70%]">
                   <span class="veg-dot" title="100% Pure Veg"></span>
-                  <span class="text-[10px] font-semibold text-tealbrand">${item.category}</span>
+                  <span class="text-[9px] sm:text-[10px] font-semibold text-tealbrand truncate">${item.category}</span>
                 </div>
-                ${item.best ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase tracking-wider bg-terracotta text-white px-2.5 py-1 rounded-lg shadow-xs">Popular</span>` : ''}
+                ${item.best ? `<span class="absolute bottom-1.5 right-1.5 sm:bottom-auto sm:top-2.5 sm:right-2.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-terracotta text-white px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg shadow-xs">Popular</span>` : ''}
               </div>
-              <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+              <div class="p-2.5 sm:p-4 flex flex-col justify-between flex-1 gap-2 sm:gap-3">
                 <div>
-                  <h3 class="font-semibold text-base text-tealbrand leading-snug">${item.name}</h3>
-                  <p class="text-xs text-slate-500 mt-0.5">${item.tag}</p>
+                  <h3 class="font-semibold text-sm sm:text-base text-tealbrand leading-snug">${item.name}</h3>
+                  <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 line-clamp-2">${item.tag}</p>
                 </div>
-                <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-2 sm:pt-2.5 border-t border-slate-100">
                   <div class="font-bold text-base text-ink">₹${item.price}</div>
                   ${actionControl}
                 </div>
