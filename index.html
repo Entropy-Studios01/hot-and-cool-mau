@@ -69,6 +69,184 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Front Page Animations */
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.09) translate3d(-1.5%, -1%, 0); }
+    }
+    @keyframes fadeUpIn {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-18px) translateX(10px); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(16px) translateX(-12px); }
+    }
+    @keyframes bobCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.8; }
+      70% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes scrollHint {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    .animate-kenburns {
+      animation: kenBurns 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .animate-float-slow {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 11s ease-in-out infinite;
+    }
+    .animate-bob {
+      animation: bobCard 5s ease-in-out infinite;
+    }
+    .animate-scroll-hint {
+      animation: scrollHint 2s ease-in-out infinite;
+    }
+    .hero-stagger {
+      opacity: 0;
+      animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.18s; }
+    .delay-3 { animation-delay: 0.28s; }
+    .delay-4 { animation-delay: 0.38s; }
+    .delay-5 { animation-delay: 0.48s; }
+
+    .cta-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      animation: shimmerSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .live-ping::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #34d399;
+      animation: pulseRing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Cartoon Character & Food Mascot Animations */
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(22deg); }
+      40% { transform: rotate(-12deg); }
+      60% { transform: rotate(20deg); }
+      80% { transform: rotate(-6deg); }
+    }
+    @keyframes blinkEyes {
+      0%, 44%, 48%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(0.1); }
+    }
+    @keyframes wiggleFloat {
+      0%, 100% { transform: translateY(0px) rotate(-5deg); }
+      50% { transform: translateY(-12px) rotate(6deg); }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(4px); opacity: 0; }
+      40% { opacity: 0.9; }
+      100% { transform: translateY(-10px); opacity: 0; }
+    }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-3deg); }
+      50% { transform: scale(1.16) rotate(4deg); }
+    }
+    @keyframes chefHop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes popBubble {
+      0% { opacity: 0; transform: scale(0.85) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cartoon-wave {
+      transform-origin: 76px 68px;
+      animation: waveHand 2.4s ease-in-out infinite;
+    }
+    .cartoon-blink {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: blinkEyes 4.2s ease-in-out infinite;
+    }
+    .cartoon-wiggle {
+      animation: wiggleFloat 5.4s ease-in-out infinite;
+    }
+    .cartoon-wiggle-alt {
+      animation: wiggleFloat 6.6s ease-in-out 1.2s infinite reverse;
+    }
+    .cartoon-steam-1 { animation: steamRise 2.4s ease-in-out infinite; }
+    .cartoon-steam-2 { animation: steamRise 2.4s ease-in-out 0.8s infinite; }
+    .cartoon-flame {
+      transform-origin: center bottom;
+      transform-box: fill-box;
+      animation: flameFlicker 0.9s ease-in-out infinite;
+    }
+    .cartoon-chef-hop {
+      animation: chefHop 3.2s ease-in-out infinite;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .bubble-pop {
+      animation: popBubble 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-kenburns, .animate-float-slow, .animate-float-reverse, .animate-bob, .animate-scroll-hint, .cta-shimmer::after, .live-ping::before {
+        animation: none !important;
+      }
+      .hero-stagger, .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    }
     html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
     @media (max-width: 639px) {
       input, select, textarea { font-size: 16px !important; }
@@ -136,76 +314,195 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Hero Section (Animated Front Page) -->
     <section class="relative overflow-hidden bg-tealbrand text-cream">
-      <div class="absolute inset-0">
-        <img src="./images/hero-interior.jpg" alt="Hot and Cool Cafe and Bakery warm interior with teal seating and pastry counter" class="w-full h-full object-cover opacity-35" />
-        <div class="absolute inset-0 bg-gradient-to-r from-tealbrand/95 via-tealbrand/80 to-tealbrand/45"></div>
+      <div class="absolute inset-0 overflow-hidden">
+        <img src="./images/hero-interior.jpg" alt="Hot and Cool Cafe and Bakery warm interior with teal seating and pastry counter" class="w-full h-full object-cover opacity-35 animate-kenburns" />
+        <div class="absolute inset-0 bg-gradient-to-r from-tealbrand/95 via-tealbrand/80 to-tealbrand/50"></div>
+        <!-- Soft Ambient Floating Warm Orbs -->
+        <div class="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-terracotta/25 blur-3xl animate-float-slow"></div>
+        <div class="pointer-events-none absolute bottom-10 left-1/3 w-64 h-64 rounded-full bg-rosegold/15 blur-3xl animate-float-reverse"></div>
+
+        <!-- Floating Cartoon Food Doodles (Hot & Cool Theme) -->
+        <!-- 1. Smiling Steaming Hot Cup (Top Right) -->
+        <svg viewBox="0 0 90 90" class="pointer-events-none hidden md:block absolute top-6 right-8 w-16 h-16 opacity-85 cartoon-wiggle drop-shadow-lg" aria-hidden="true">
+          <path d="M32 22 Q36 14 32 8" stroke="#E8C5B0" stroke-width="3" stroke-linecap="round" fill="none" class="cartoon-steam-1"/>
+          <path d="M46 20 Q50 12 46 6" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" fill="none" class="cartoon-steam-2"/>
+          <rect x="20" y="28" width="42" height="38" rx="10" fill="#FDFBF7" stroke="#0F3D3E" stroke-width="3"/>
+          <path d="M62 36 C74 36 74 56 62 56" fill="none" stroke="#FDFBF7" stroke-width="5" stroke-linecap="round"/>
+          <path d="M62 36 C74 36 74 56 62 56" fill="none" stroke="#0F3D3E" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="24" y="34" width="34" height="7" rx="3.5" fill="#C86D3B"/>
+          <circle cx="33" cy="49" r="2.6" fill="#0F3D3E" class="cartoon-blink"/>
+          <circle cx="49" cy="49" r="2.6" fill="#0F3D3E" class="cartoon-blink"/>
+          <circle cx="28" cy="53" r="3" fill="#FCA5A5" opacity="0.7"/>
+          <circle cx="54" cy="53" r="3" fill="#FCA5A5" opacity="0.7"/>
+          <path d="M37 54 Q41 59 45 54" stroke="#0F3D3E" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        </svg>
+
+        <!-- 2. Happy Birthday Cupcake with Flickering Candle (Top Left-Center) -->
+        <svg viewBox="0 0 90 90" class="pointer-events-none hidden lg:block absolute top-8 left-[46%] w-16 h-16 opacity-85 cartoon-wiggle-alt drop-shadow-lg" aria-hidden="true">
+          <path d="M45 8 C49 14 49 19 45 22 C41 19 41 14 45 8 Z" fill="#FBBF24" class="cartoon-flame"/>
+          <rect x="42.5" y="21" width="5" height="12" rx="2" fill="#F472B6" stroke="#0F3D3E" stroke-width="2"/>
+          <path d="M22 50 C20 36 34 30 45 30 C56 30 70 36 68 50 Z" fill="#FDF2F8" stroke="#0F3D3E" stroke-width="3"/>
+          <path d="M26 50 L31 74 C31 77 34 79 37 79 L53 79 C56 79 59 77 59 74 L64 50 Z" fill="#C86D3B" stroke="#0F3D3E" stroke-width="3"/>
+          <circle cx="38" cy="61" r="2.5" fill="#FDFBF7" class="cartoon-blink"/>
+          <circle cx="52" cy="61" r="2.5" fill="#FDFBF7" class="cartoon-blink"/>
+          <path d="M41 66 Q45 70 49 66" stroke="#FDFBF7" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+        </svg>
+
+        <!-- 3. Cool Smiling Ice Cream Cone (Bottom Right) -->
+        <svg viewBox="0 0 90 90" class="pointer-events-none hidden md:block absolute bottom-8 right-10 w-16 h-16 opacity-85 cartoon-wiggle-alt drop-shadow-lg" aria-hidden="true">
+          <path d="M30 48 L45 82 L60 48 Z" fill="#F59E0B" stroke="#0F3D3E" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="45" cy="36" r="18" fill="#FBCFE8" stroke="#0F3D3E" stroke-width="3"/>
+          <circle cx="33" cy="44" r="8" fill="#FBCFE8" stroke="#0F3D3E" stroke-width="2.5"/>
+          <circle cx="57" cy="44" r="8" fill="#FBCFE8" stroke="#0F3D3E" stroke-width="2.5"/>
+          <circle cx="45" cy="17" r="4.5" fill="#EF4444" stroke="#0F3D3E" stroke-width="2"/>
+          <circle cx="39" cy="35" r="2.4" fill="#0F3D3E" class="cartoon-blink"/>
+          <circle cx="51" cy="35" r="2.4" fill="#0F3D3E" class="cartoon-blink"/>
+          <path d="M42 40 Q45 44 48 40" stroke="#0F3D3E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        </svg>
+
+        <!-- 4. Cheerful Cheesy Pizza Slice (Bottom Left) -->
+        <svg viewBox="0 0 90 90" class="pointer-events-none hidden lg:block absolute bottom-12 left-6 w-14 h-14 opacity-80 cartoon-wiggle drop-shadow-lg" aria-hidden="true">
+          <path d="M18 24 Q45 14 72 24 L45 78 Z" fill="#FDE047" stroke="#0F3D3E" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M16 24 Q45 13 74 24" stroke="#D97706" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="37" cy="40" r="4" fill="#EF4444"/>
+          <circle cx="53" cy="44" r="3.5" fill="#16A34A"/>
+          <circle cx="40" cy="52" r="2.2" fill="#0F3D3E" class="cartoon-blink"/>
+          <circle cx="50" cy="52" r="2.2" fill="#0F3D3E" class="cartoon-blink"/>
+          <path d="M43 56 Q45 59 47 56" stroke="#0F3D3E" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
       </div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-20 lg:py-24">
-        <!-- Official brand logo (highlighted) -->
-        <div class="flex justify-center mb-8 lg:mb-0 lg:absolute lg:right-8 lg:top-1/2 lg:-translate-y-1/2">
-          <img src="./images/logo.jpg" alt="Hot &amp; Cool Bakery official logo" class="w-40 h-40 sm:w-60 sm:h-60 lg:w-80 lg:h-80 rounded-full object-cover ring-4 ring-white/90 shadow-2xl shadow-black/40" />
-        </div>
-        <div class="max-w-2xl space-y-5 sm:space-y-6">
-          <div class="inline-flex flex-wrap items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-rosegold">
-            <span class="veg-dot bg-white"></span>
-            <span>100% Pure Vegetarian</span>
-            <span class="opacity-50">•</span>
-            <span>Open Daily 10:00 AM – 10:00 PM</span>
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="hero-stagger flex justify-center lg:justify-start">
+              <img src="./images/logo.jpg" alt="Hot &amp; Cool Bakery official logo" class="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover ring-4 ring-white/90 shadow-2xl shadow-black/40" />
+            </div>
+            <div class="hero-stagger delay-1 inline-flex flex-wrap items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-rosegold">
+              <span class="relative inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 live-ping"></span>
+              <span class="veg-dot bg-white"></span>
+              <span>100% Pure Vegetarian</span>
+              <span class="opacity-50">•</span>
+              <span>Open Daily 10:00 AM – 10:00 PM</span>
+            </div>
+
+            <h1 class="hero-stagger delay-2 font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white">
+              Mau &amp; Madhuban's Favourite Pure Veg <span class="text-rosegold">Bakery, Cafe &amp; Dining</span>
+            </h1>
+
+            <p class="hero-stagger delay-3 text-base sm:text-lg text-cream/85 leading-relaxed max-w-2xl">
+              Handcrafted eggless celebration cakes, warm cafe snacks, pure-veg family dining, ice cream parlour, and an elegant banquet hall — serving fresh flavours across Munshipura, Fatima Chauraha (NH-29), and our new Madhuban branch.
+            </p>
+
+            <div class="hero-stagger delay-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-2">
+              <a href="#menu" class="cta-shimmer justify-center inline-flex items-center gap-2 bg-terracotta hover:bg-terracottadark hover:-translate-y-0.5 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-black/20 transition-all">
+                <i data-lucide="utensils" class="w-4 h-4"></i>
+                <span>Browse Menu &amp; Order</span>
+              </a>
+              <a href="#booking" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 hover:-translate-y-0.5 text-white border border-white/25 font-semibold px-6 py-3.5 rounded-xl backdrop-blur-sm transition-all">
+                <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+                <span>Book Table / Banquet</span>
+              </a>
+              <a href="https://www.swiggy.com/city/maunath-bhanjan/hot-and-cool-raghunath-pura-rest475772" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-rosegold hover:text-white underline underline-offset-4 px-2 py-2 transition-colors">
+                <span>Order on Swiggy</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
           </div>
 
-          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white">
-            Mau &amp; Madhuban's Favourite Pure Veg <span class="text-rosegold">Bakery, Cafe &amp; Dining</span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-cream/85 leading-relaxed">
-            Handcrafted eggless celebration cakes, warm cafe snacks, pure-veg family dining, ice cream parlour, and an elegant banquet hall — serving fresh flavours across Munshipura, Fatima Chauraha (NH-29), and our new Madhuban branch.
-          </p>
-
-          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-2">
-            <a href="#menu" class="justify-center inline-flex items-center gap-2 bg-terracotta hover:bg-terracottadark text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-black/15 transition-all">
-              <i data-lucide="utensils" class="w-4 h-4"></i>
-              <span>Browse Menu &amp; Order</span>
-            </a>
-            <a href="#booking" class="justify-center inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-6 py-3.5 rounded-xl backdrop-blur-sm transition-all">
-              <i data-lucide="calendar-heart" class="w-4 h-4"></i>
-              <span>Book Table / Banquet</span>
-            </a>
-            <a href="https://www.swiggy.com/city/maunath-bhanjan/hot-and-cool-raghunath-pura-rest475772" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-rosegold hover:text-white underline underline-offset-4 px-2 py-2">
-              <span>Order on Swiggy</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
+          <!-- Animated Floating Signature Dish Spotlight Card -->
+          <div class="lg:col-span-5 hero-stagger delay-4">
+            <div class="animate-bob relative max-w-sm mx-auto lg:ml-auto bg-white/12 backdrop-blur-md border border-white/20 rounded-3xl p-4 shadow-2xl shadow-black/30">
+              <div class="flex items-center justify-between text-xs font-semibold text-rosegold mb-3 px-1">
+                <span class="inline-flex items-center gap-1.5">
+                  <i data-lucide="flame" class="w-3.5 h-3.5 text-terracotta"></i>
+                  <span>Chef's Live Spotlight</span>
+                </span>
+                <div id="spotlightDots" class="flex items-center gap-1.5"></div>
+              </div>
+              <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-tealsoft">
+                <img id="spotlightImg" src="./images/cake-special-pineapple.jpg" alt="Special Pineapple Cake" class="w-full h-full object-cover transition-opacity duration-500" />
+                <span id="spotlightBadge" class="absolute top-2.5 left-2.5 bg-tealbrand/90 text-rosegold text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-xs">Eggless • Popular</span>
+              </div>
+              <div class="mt-3.5 px-1 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div id="spotlightTitle" class="font-serif font-bold text-lg text-white truncate">Special Pineapple Cake</div>
+                  <div id="spotlightPrice" class="text-sm font-bold text-rosegold">₹490</div>
+                </div>
+                <button id="spotlightAddBtn" type="button" class="shrink-0 bg-terracotta hover:bg-terracottadark text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all active:scale-95">
+                  + Add to Bag
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Verified Trust Metrics Strip -->
-        <div class="mt-8 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-            <div class="text-2xl sm:text-3xl font-bold text-white">4.2★</div>
+        <!-- Verified Trust Metrics Strip with Count-Up -->
+        <div class="hero-stagger delay-5 mt-8 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
+          <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 rounded-2xl p-4 transition-all hover:-translate-y-1">
+            <div class="text-2xl sm:text-3xl font-bold text-white"><span class="count-up" data-target="4.2" data-decimals="1" data-suffix="★">4.2★</span></div>
             <div class="text-xs sm:text-sm text-cream/80 mt-0.5">Munshipura Bakery (1,413 Google Reviews)</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-            <div class="text-2xl sm:text-3xl font-bold text-white">Since 2013</div>
+          <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 rounded-2xl p-4 transition-all hover:-translate-y-1">
+            <div class="text-2xl sm:text-3xl font-bold text-white">Since <span class="count-up" data-target="2013" data-decimals="0" data-start="2000">2013</span></div>
             <div class="text-xs sm:text-sm text-cream/80 mt-0.5">2,400+ Ratings on Justdial Mau</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-            <div class="text-2xl sm:text-3xl font-bold text-white">3 Outlets</div>
+          <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 rounded-2xl p-4 transition-all hover:-translate-y-1">
+            <div class="text-2xl sm:text-3xl font-bold text-white"><span class="count-up" data-target="3" data-decimals="0" data-suffix=" Outlets">3 Outlets</span></div>
             <div class="text-xs sm:text-sm text-cream/80 mt-0.5">Fatima Chauraha, Munshipura &amp; Madhuban</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
-            <div class="text-2xl sm:text-3xl font-bold text-white">₹30+</div>
+          <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 rounded-2xl p-4 transition-all hover:-translate-y-1">
+            <div class="text-2xl sm:text-3xl font-bold text-white">₹<span class="count-up" data-target="30" data-decimals="0" data-suffix="+">30+</span></div>
             <div class="text-xs sm:text-sm text-cream/80 mt-0.5">Pocket-Friendly Snacks &amp; 154+ Veg Items</div>
           </div>
+        </div>
+
+        <!-- Subtle Scroll Down Cue -->
+        <div class="mt-8 hidden sm:flex justify-center">
+          <a href="#showcase" class="inline-flex flex-col items-center gap-1 text-xs text-rosegold/80 hover:text-white transition-colors">
+            <span>Scroll to Explore</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 animate-scroll-hint"></i>
+          </a>
         </div>
       </div>
     </section>
 
+    <!-- Animated Cartoon Food Marquee Strip -->
+    <div class="bg-terracotta text-white py-2.5 overflow-hidden border-y border-terracottadark/40 select-none">
+      <div class="marquee-track flex items-center gap-8 text-xs sm:text-sm font-semibold tracking-wide">
+        <span class="inline-flex items-center gap-2">🎂 100% Eggless Celebration Cakes</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">🍕 Hot Cheesy Veg Pizzas</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">🍦 Cool Ice Cream Parlour</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">🥟 Steaming &amp; Crispy Momos</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">🎉 Banquet Hall &amp; Birthday Parties</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">📍 Mau &amp; New Madhuban Branch</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">🎂 100% Eggless Celebration Cakes</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">🍕 Hot Cheesy Veg Pizzas</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">🍦 Cool Ice Cream Parlour</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">🥟 Steaming &amp; Crispy Momos</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">🎉 Banquet Hall &amp; Birthday Parties</span>
+        <span class="opacity-50">✦</span>
+        <span class="inline-flex items-center gap-2">📍 Mau &amp; New Madhuban Branch</span>
+        <span class="opacity-50">✦</span>
+      </div>
+    </div>
+
     <!-- Visual Showcase Highlights -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <section id="showcase" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div class="grid md:grid-cols-2 gap-6">
-        <div class="group relative rounded-3xl overflow-hidden bg-tealbrand shadow-sm border border-tealbrand/10">
+        <div class="reveal-on-scroll group relative rounded-3xl overflow-hidden bg-tealbrand shadow-sm border border-tealbrand/10">
           <img src="./images/showcase-bakery.jpg" alt="Freshly crafted eggless celebration cakes, truffle pastries, and festive gift hampers" class="w-full h-72 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-tealbrand/90 via-tealbrand/30 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
             <span class="text-xs uppercase tracking-wider font-semibold text-rosegold">Signature Bakery &amp; Confectionery</span>
@@ -220,7 +517,7 @@
           </div>
         </div>
 
-        <div class="group relative rounded-3xl overflow-hidden bg-tealbrand shadow-sm border border-tealbrand/10">
+        <div class="reveal-on-scroll group relative rounded-3xl overflow-hidden bg-tealbrand shadow-sm border border-tealbrand/10">
           <img src="./images/showcase-cafe.jpg" alt="Pure vegetarian cafe spread with cheesy corn pizza, chilli paneer, momos, burger, and cold shake" class="w-full h-72 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-tealbrand/90 via-tealbrand/30 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
             <span class="text-xs uppercase tracking-wider font-semibold text-rosegold">Pure Veg Cafe &amp; Family Dining</span>
@@ -760,6 +1057,43 @@
       <button id="clearCartBtn" type="button" class="w-full text-center text-xs text-slate-400 hover:text-red-600 transition-colors pt-1">Clear Bag</button>
     </div>
   </aside>
+
+  <!-- Interactive Animated Cartoon Chef Mascot -->
+  <div id="chefMascotWidget" class="fixed bottom-20 sm:bottom-4 right-3 sm:right-4 z-40 flex flex-row-reverse items-end gap-2">
+    <button id="chefMascotBtn" type="button" aria-label="Chat with Chef Hot and Cool" class="group relative focus:outline-none">
+      <div class="cartoon-chef-hop w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-cream border-2 border-tealbrand shadow-xl flex items-center justify-center overflow-visible hover:scale-105 transition-transform">
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20" aria-hidden="true">
+          <!-- Chef Hat -->
+          <path d="M28 36 C20 30 24 16 36 18 C40 10 60 10 64 18 C76 16 80 30 72 36 Z" fill="#FFFFFF" stroke="#0F3D3E" stroke-width="3"/>
+          <rect x="30" y="34" width="40" height="8" rx="3" fill="#FDFBF7" stroke="#0F3D3E" stroke-width="2.5"/>
+          <!-- Face -->
+          <circle cx="50" cy="54" r="18" fill="#FDE1C3" stroke="#0F3D3E" stroke-width="3"/>
+          <!-- Eyes -->
+          <circle cx="43" cy="52" r="2.6" fill="#0F3D3E" class="cartoon-blink"/>
+          <circle cx="57" cy="52" r="2.6" fill="#0F3D3E" class="cartoon-blink"/>
+          <!-- Rosy Cheeks -->
+          <circle cx="37" cy="56" r="3" fill="#FCA5A5" opacity="0.7"/>
+          <circle cx="63" cy="56" r="3" fill="#FCA5A5" opacity="0.7"/>
+          <!-- Mustache & Smile -->
+          <path d="M41 59 Q45.5 56 50 59 Q54.5 56 59 59" stroke="#0F3D3E" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path d="M45 63 Q50 67 55 63" stroke="#C86D3B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <!-- Chef Coat -->
+          <path d="M30 88 C30 73 70 73 70 88 Z" fill="#0F3D3E"/>
+          <path d="M45 74 L50 82 L55 74" fill="#C86D3B"/>
+          <!-- Waving Hand -->
+          <g class="cartoon-wave">
+            <path d="M70 74 Q82 68 85 56" stroke="#0F3D3E" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="85" cy="54" r="5" fill="#FDE1C3" stroke="#0F3D3E" stroke-width="2.5"/>
+          </g>
+        </svg>
+      </div>
+    </button>
+    <div id="chefBubble" class="bubble-pop max-w-[215px] bg-white text-tealbrand border border-tealbrand/15 rounded-2xl rounded-br-sm px-3.5 py-2.5 shadow-lg text-xs leading-snug relative">
+      <button id="closeChefBubble" type="button" aria-label="Hide chef tip" class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-tealbrand text-white text-[10px] flex items-center justify-center hover:bg-terracotta transition-colors">×</button>
+      <div class="font-bold text-terracotta text-[10px] uppercase tracking-wider mb-0.5">Chef Hot &amp; Cool</div>
+      <div id="chefBubbleText">Namaste Mau &amp; Madhuban! Fresh eggless cakes &amp; hot snacks ready hain! 🎂</div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-cream/95 backdrop-blur border-t border-tealbrand/15 grid grid-cols-3 gap-2 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]" aria-label="Quick actions">
@@ -1353,12 +1687,140 @@
         showToast('Thank you for your feedback!');
       });
 
+      // Front Page: Animated Hero Spotlight Carousel
+      const SPOTLIGHT_IDS = ['cake-4', 'pas-5', 'piz-3', 'snk-4'];
+      let spotlightIdx = 0;
+      let spotlightTimer = null;
+
+      function renderSpotlight(idx) {
+        spotlightIdx = (idx + SPOTLIGHT_IDS.length) % SPOTLIGHT_IDS.length;
+        const item = MENU_ITEMS.find(m => m.id === SPOTLIGHT_IDS[spotlightIdx]);
+        if (!item) return;
+        const imgEl = document.getElementById('spotlightImg');
+        const titleEl = document.getElementById('spotlightTitle');
+        const priceEl = document.getElementById('spotlightPrice');
+        const badgeEl = document.getElementById('spotlightBadge');
+        const dotsEl = document.getElementById('spotlightDots');
+        if (!imgEl || !titleEl) return;
+
+        imgEl.style.opacity = '0.25';
+        setTimeout(() => {
+          imgEl.src = MENU_IMAGES[item.id] || '';
+          imgEl.alt = item.name;
+          titleEl.textContent = item.name;
+          priceEl.textContent = `₹${item.price}`;
+          badgeEl.textContent = item.tag;
+          imgEl.style.opacity = '1';
+        }, 180);
+
+        dotsEl.innerHTML = SPOTLIGHT_IDS.map((sid, i) => {
+          const active = i === spotlightIdx;
+          return `<button type="button" data-spot="${i}" aria-label="Show dish ${i + 1}" class="h-1.5 rounded-full transition-all ${active ? 'w-5 bg-terracotta' : 'w-1.5 bg-white/40 hover:bg-white/70'}"></button>`;
+        }).join('');
+      }
+
+      const dotsWrap = document.getElementById('spotlightDots');
+      if (dotsWrap) {
+        dotsWrap.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-spot]');
+          if (!b) return;
+          renderSpotlight(Number(b.dataset.spot));
+          if (spotlightTimer) clearInterval(spotlightTimer);
+          spotlightTimer = setInterval(() => renderSpotlight(spotlightIdx + 1), 4200);
+        });
+      }
+
+      const spotAddBtn = document.getElementById('spotlightAddBtn');
+      if (spotAddBtn) {
+        spotAddBtn.addEventListener('click', () => {
+          const item = MENU_ITEMS.find(m => m.id === SPOTLIGHT_IDS[spotlightIdx]);
+          if (item) {
+            addToCart(item);
+            showToast(`Added ${item.name} to bag`);
+          }
+        });
+      }
+
+      // Front Page: Animated Count-Up for Trust Stats
+      function runCountUps() {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelectorAll('.count-up').forEach(el => {
+          const target = parseFloat(el.dataset.target || '0');
+          const startVal = parseFloat(el.dataset.start || '0');
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const suffix = el.dataset.suffix || '';
+          if (reduced) {
+            el.textContent = target.toFixed(decimals) + suffix;
+            return;
+          }
+          const duration = 1100;
+          const startTime = performance.now();
+          function tick(now) {
+            const p = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = startVal + (target - startVal) * eased;
+            el.textContent = val.toFixed(decimals) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      // Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
       // Initial Render
       renderCategoryTabs();
       renderMenu();
       renderCart();
       updateCakePreview();
       renderStars();
+      renderSpotlight(0);
+      spotlightTimer = setInterval(() => renderSpotlight(spotlightIdx + 1), 4200);
+      // Interactive Cartoon Chef Mascot Tips
+      const CHEF_TIPS = [
+        "Namaste Mau & Madhuban! Fresh eggless cakes & hot snacks ready hain! 🎂",
+        "Try our bestseller Aloo Patties (₹30) & warm Choco Lava (₹65)! 😋",
+        "Birthday ya anniversary hai? Custom Eggless Cake Studio try karo! 🎉",
+        "Madhuban mein humari nayi Bakery & Confectionery branch open hai! 📍",
+        "WhatsApp par ek click mein apna Order Bag bhej sakte ho! 📲"
+      ];
+      let chefTipIdx = 0;
+      const chefBtn = document.getElementById('chefMascotBtn');
+      const chefBubble = document.getElementById('chefBubble');
+      const chefBubbleText = document.getElementById('chefBubbleText');
+      const closeChefBtn = document.getElementById('closeChefBubble');
+
+      if (chefBtn && chefBubble && chefBubbleText) {
+        chefBtn.addEventListener('click', () => {
+          chefTipIdx = (chefTipIdx + 1) % CHEF_TIPS.length;
+          chefBubbleText.textContent = CHEF_TIPS[chefTipIdx];
+          chefBubble.classList.remove('hidden');
+          chefBubble.classList.remove('bubble-pop');
+          void chefBubble.offsetWidth;
+          chefBubble.classList.add('bubble-pop');
+        });
+      }
+      if (closeChefBtn && chefBubble) {
+        closeChefBtn.addEventListener('click', () => {
+          chefBubble.classList.add('hidden');
+        });
+      }
+
+      runCountUps();
       if (window.lucide) window.lucide.createIcons();
     })();
   </script>
