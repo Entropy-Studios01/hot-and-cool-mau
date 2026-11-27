@@ -277,6 +277,7 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700" aria-label="Primary">
         <a href="#menu" class="hover:text-terracotta transition-colors">Menu</a>
+        <a href="#gallery" class="hover:text-terracotta transition-colors">Gallery</a>
         <a href="#custom-cake" class="hover:text-terracotta transition-colors">Custom Cakes</a>
         <a href="#booking" class="hover:text-terracotta transition-colors">Table &amp; Banquet</a>
         <a href="#outlets" class="hover:text-terracotta transition-colors">Outlets</a>
@@ -527,6 +528,84 @@
     </section>
 
     <!-- Interactive Menu Explorer -->
+    <!-- Real Photo Gallery (from our Instagram) -->
+    <section id="gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6 sm:mb-8">
+        <div class="reveal-on-scroll">
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Real moments</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tealbrand mt-1">Inside Hot &amp; Cool</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1.5 max-w-xl">Our cakes, our food and our spaces, straight from our kitchen and outlets in Mau &amp; Madhuban. Tap any photo to view it bigger.</p>
+        </div>
+        <a href="https://www.instagram.com/hot.and.cool_restaurant/" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto inline-flex items-center gap-2 text-sm font-semibold text-tealbrand bg-white border border-tealbrand/15 hover:bg-tealbrand hover:text-white px-4 py-2.5 rounded-xl transition-colors">
+          <span>Follow @hot.and.cool_restaurant</span>
+        </a>
+      </div>
+
+      <div id="galleryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4" aria-label="Gallery filters">
+        <button type="button" data-filter="all" class="gal-chip shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-tealbrand text-white transition-all">All</button>
+        <button type="button" data-filter="food" class="gal-chip shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-tealbrand border border-tealbrand/15 transition-all">Food &amp; Cakes</button>
+        <button type="button" data-filter="space" class="gal-chip shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-tealbrand border border-tealbrand/15 transition-all">Our Spaces</button>
+      </div>
+
+      <div id="galleryGrid" class="columns-2 md:columns-3 lg:columns-4 gap-3 sm:gap-4">
+          <button type="button" data-gal="0" data-cat="space" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Our storefront lit up at night">
+            <img src="./images/real-storefront-night.jpg" alt="Our storefront lit up at night" width="563" height="1000" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Our storefront lit up at night</span>
+          </button>
+          <button type="button" data-gal="1" data-cat="food" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Hot &amp; Cool signature gift box">
+            <img src="./images/real-gift-box.jpg" alt="Hot &amp; Cool signature gift box" width="800" height="1000" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Hot &amp; Cool signature gift box</span>
+          </button>
+          <button type="button" data-gal="2" data-cat="space" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Restaurant &amp; Banquet reception">
+            <img src="./images/real-reception.jpg" alt="Restaurant &amp; Banquet reception" width="563" height="1000" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Restaurant &amp; Banquet reception</span>
+          </button>
+          <button type="button" data-gal="3" data-cat="food" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Designer cake with a little door">
+            <img src="./images/real-cake-door.jpg" alt="Designer cake with a little door" width="1000" height="1000" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Designer cake with a little door</span>
+          </button>
+          <button type="button" data-gal="4" data-cat="space" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Madhuban branch interior">
+            <img src="./images/real-madhuban-interior.jpg" alt="Madhuban branch interior" width="562" height="1000" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Madhuban branch interior</span>
+          </button>
+          <button type="button" data-gal="5" data-cat="food" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Crispy dosa with fresh chutneys">
+            <img src="./images/real-dosa.jpg" alt="Crispy dosa with fresh chutneys" width="1000" height="1000" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Crispy dosa with fresh chutneys</span>
+          </button>
+          <button type="button" data-gal="6" data-cat="space" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Festive entrance decor">
+            <img src="./images/real-entrance-decor.jpg" alt="Festive entrance decor" width="563" height="1000" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Festive entrance decor</span>
+          </button>
+          <button type="button" data-gal="7" data-cat="food" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Coffee, the Hot &amp; Cool way">
+            <img src="./images/real-coffee-latte.jpg" alt="Coffee, the Hot &amp; Cool way" width="563" height="1000" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Coffee, the Hot &amp; Cool way</span>
+          </button>
+          <button type="button" data-gal="8" data-cat="space" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Bakery counter &amp; greenery wall">
+            <img src="./images/real-counter.jpg" alt="Bakery counter &amp; greenery wall" width="563" height="1000" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Bakery counter &amp; greenery wall</span>
+          </button>
+          <button type="button" data-gal="9" data-cat="space" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Pink arch celebration corner">
+            <img src="./images/real-pink-arch.jpg" alt="Pink arch celebration corner" width="640" height="360" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Pink arch celebration corner</span>
+          </button>
+          <button type="button" data-gal="10" data-cat="space" class="gal-item reveal-on-scroll group relative block w-full mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-sand shadow-sm border border-tealbrand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" aria-label="Open photo: Restaurant &amp; Banquet welcome desk">
+            <img src="./images/real-reception-sign.jpg" alt="Restaurant &amp; Banquet welcome desk" width="563" height="1000" loading="lazy" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 p-3 pt-10 text-left text-xs sm:text-sm font-semibold text-white bg-gradient-to-t from-black/70 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">Restaurant &amp; Banquet welcome desk</span>
+          </button>
+      </div>
+    </section>
+
+    <!-- Gallery Lightbox -->
+    <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button id="lbClose" type="button" aria-label="Close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl">&#10005;</button>
+      <button id="lbPrev" type="button" aria-label="Previous photo" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl">&#8249;</button>
+      <button id="lbNext" type="button" aria-label="Next photo" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl">&#8250;</button>
+      <figure class="max-w-full max-h-full flex flex-col items-center gap-3">
+        <img id="lbImg" src="" alt="" class="max-w-full max-h-[78vh] rounded-2xl shadow-2xl object-contain" />
+        <figcaption id="lbCap" class="text-white/90 text-sm font-medium text-center"></figcaption>
+      </figure>
+    </div>
+
     <section id="menu" class="bg-sand/60 border-y border-tealbrand/10 py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -1759,6 +1838,64 @@
       }
 
       // Scroll Reveal Observer
+
+      // ---- Real photo gallery + lightbox ----
+      (function () {
+        const PHOTOS = [{"src": "./images/real-storefront-night.jpg", "cap": "Our storefront lit up at night"}, {"src": "./images/real-gift-box.jpg", "cap": "Hot & Cool signature gift box"}, {"src": "./images/real-reception.jpg", "cap": "Restaurant & Banquet reception"}, {"src": "./images/real-cake-door.jpg", "cap": "Designer cake with a little door"}, {"src": "./images/real-madhuban-interior.jpg", "cap": "Madhuban branch interior"}, {"src": "./images/real-dosa.jpg", "cap": "Crispy dosa with fresh chutneys"}, {"src": "./images/real-entrance-decor.jpg", "cap": "Festive entrance decor"}, {"src": "./images/real-coffee-latte.jpg", "cap": "Coffee, the Hot & Cool way"}, {"src": "./images/real-counter.jpg", "cap": "Bakery counter & greenery wall"}, {"src": "./images/real-pink-arch.jpg", "cap": "Pink arch celebration corner"}, {"src": "./images/real-reception-sign.jpg", "cap": "Restaurant & Banquet welcome desk"}];
+        const grid = document.getElementById('galleryGrid');
+        if (!grid) return;
+        const chips = document.querySelectorAll('.gal-chip');
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lbImg');
+        const lbCap = document.getElementById('lbCap');
+        let order = [], pos = 0;
+
+        chips.forEach(chip => chip.addEventListener('click', () => {
+          const f = chip.dataset.filter;
+          chips.forEach(c => {
+            const on = c === chip;
+            c.classList.toggle('bg-tealbrand', on); c.classList.toggle('text-white', on);
+            c.classList.toggle('bg-white', !on); c.classList.toggle('text-tealbrand', !on);
+            c.classList.toggle('border', !on); c.classList.toggle('border-tealbrand/15', !on);
+          });
+          grid.querySelectorAll('.gal-item').forEach(it => {
+            it.style.display = (f === 'all' || it.dataset.cat === f) ? '' : 'none';
+          });
+        }));
+
+        function show(i) {
+          pos = (i + order.length) % order.length;
+          const p = PHOTOS[order[pos]];
+          lbImg.src = p.src; lbImg.alt = p.cap; lbCap.textContent = p.cap;
+        }
+        function open(idx) {
+          order = [...grid.querySelectorAll('.gal-item')].filter(it => it.style.display !== 'none').map(it => +it.dataset.gal);
+          show(order.indexOf(idx));
+          lb.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+        }
+        function close() { lb.classList.add('hidden'); document.body.style.overflow = ''; }
+
+        grid.addEventListener('click', e => {
+          const it = e.target.closest('.gal-item'); if (it) open(+it.dataset.gal);
+        });
+        document.getElementById('lbClose').addEventListener('click', close);
+        document.getElementById('lbPrev').addEventListener('click', () => show(pos - 1));
+        document.getElementById('lbNext').addEventListener('click', () => show(pos + 1));
+        lb.addEventListener('click', e => { if (e.target === lb) close(); });
+        document.addEventListener('keydown', e => {
+          if (lb.classList.contains('hidden')) return;
+          if (e.key === 'Escape') close();
+          if (e.key === 'ArrowLeft') show(pos - 1);
+          if (e.key === 'ArrowRight') show(pos + 1);
+        });
+        let tx = 0;
+        lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', e => {
+          const dx = e.changedTouches[0].clientX - tx;
+          if (Math.abs(dx) > 50) show(pos + (dx < 0 ? 1 : -1));
+        });
+      })();
+
       const revealEls = document.querySelectorAll('.reveal-on-scroll');
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
