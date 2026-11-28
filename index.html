@@ -6,6 +6,9 @@
   <title>Hot &amp; Cool — Pure Veg Restaurant, Bakery &amp; Banquet Hall | Mau &amp; Madhuban</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="./config.js"></script>
+  <script src="./menu-data.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -306,6 +309,7 @@
     </div>
   </header>
 
+  <div id="tableBanner" class="hidden bg-terracotta text-white text-center text-sm font-semibold py-2 px-3">🍽️ <span id="tableBannerText"></span> — menu se order karein, seedha kitchen tak jayega.</div>
   <main id="top">
     <!-- Hero Section (Animated Front Page) -->
     <section class="relative overflow-hidden bg-tealbrand text-cream">
@@ -1125,6 +1129,9 @@
           <span>WhatsApp Order</span>
         </a>
       </div>
+      <button id="placeOrderBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-terracotta hover:bg-terracottadark text-white text-sm font-bold shadow-sm transition-all active:scale-95">
+        <i data-lucide="chef-hat" class="w-4 h-4"></i><span id="placeOrderLabel">Place Order — Send to Kitchen</span>
+      </button>
       <button id="clearCartBtn" type="button" class="w-full text-center text-xs text-slate-400 hover:text-red-600 transition-colors pt-1">Clear Bag</button>
     </div>
   </aside>
@@ -1172,6 +1179,27 @@
     <a href="#menu" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 bg-terracotta text-white text-[11px] font-semibold"><i data-lucide="utensils" class="w-5 h-5"></i>Order</a>
     <a href="#booking" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-tealbrand text-[11px] font-semibold"><i data-lucide="calendar-heart" class="w-5 h-5"></i>Book</a>
   </nav>
+  <div id="orderModal" class="hidden fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" role="dialog" aria-modal="true">
+    <div class="bg-cream w-full max-w-md rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+      <div class="bg-tealbrand text-cream px-5 py-4 flex items-center justify-between">
+        <div><div class="text-[11px] uppercase tracking-wider text-rosegold font-bold">Live Order Status</div><div id="omId" class="font-serif font-bold text-lg"></div></div>
+        <button id="omClose" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25">&#10005;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="omSteps" class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-semibold"></div>
+        <div id="omItems" class="text-sm text-slate-700 space-y-1"></div>
+        <div class="flex items-center justify-between border-t border-tealbrand/10 pt-3"><span class="text-slate-600 text-sm">Bill Total</span><span id="omTotal" class="text-xl font-bold text-tealbrand"></span></div>
+        <div id="omPay" class="rounded-2xl bg-white border border-tealbrand/10 p-4 text-center space-y-2">
+          <div class="text-xs font-bold text-tealbrand uppercase tracking-wide">Scan &amp; Pay via UPI (exact amount)</div>
+          <div id="omQr" class="flex justify-center"></div>
+          <a id="omUpiLink" href="#" class="inline-block text-xs font-semibold bg-tealbrand text-white rounded-xl px-4 py-2">Open UPI App</a>
+          <p class="text-[11px] text-slate-500">Cash ya card se bhi counter par pay kar sakte hain.</p>
+        </div>
+        <p id="omNoUpi" class="hidden text-xs text-slate-500 text-center">Payment counter par cash / UPI / card se kar sakte hain.</p>
+      </div>
+    </div>
+  </div>
+  <button id="myOrderFab" type="button" class="hidden fixed bottom-36 sm:bottom-24 left-3 z-40 bg-tealbrand text-white text-xs font-bold px-3.5 py-2.5 rounded-full shadow-lg">🧾 My Order</button>
   <div id="toast" class="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-tealbrand text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-white/15"></div>
 
   <script>
@@ -1221,61 +1249,7 @@
         'chn-9': "./images/chinese-mix-fried-rice.jpg"
       };
 
-      const MENU_ITEMS = [
-        // Cakes
-        { id: 'cake-1', name: 'Normal Vanilla Cake', category: 'Cakes', price: 420, tag: 'Eggless • 0.5 kg', best: false },
-        { id: 'cake-2', name: 'Normal Pineapple Cake', category: 'Cakes', price: 460, tag: 'Eggless • 0.5 kg', best: true },
-        { id: 'cake-3', name: 'Special Vanilla Cake', category: 'Cakes', price: 460, tag: 'Eggless • Rich Cream', best: false },
-        { id: 'cake-4', name: 'Special Pineapple Cake', category: 'Cakes', price: 490, tag: 'Eggless • Popular', best: true },
-        { id: 'cake-5', name: 'Black Chocochips Cone Cake', category: 'Cakes', price: 630, tag: 'Eggless • Signature', best: true },
-
-        // Pastries & Desserts
-        { id: 'pas-1', name: 'Normal Vanilla Pastry', category: 'Pastries & Desserts', price: 35, tag: 'Eggless Slice', best: false },
-        { id: 'pas-2', name: 'Normal Pineapple Pastry', category: 'Pastries & Desserts', price: 35, tag: 'Eggless Slice', best: false },
-        { id: 'pas-3', name: 'Pista Cream Roll', category: 'Pastries & Desserts', price: 35, tag: 'Crispy Bakery Treat', best: false },
-        { id: 'pas-4', name: 'Coconut Cream Roll', category: 'Pastries & Desserts', price: 35, tag: 'Crispy Bakery Treat', best: false },
-        { id: 'pas-5', name: 'Choco Lava', category: 'Pastries & Desserts', price: 65, tag: 'Warm Molten Core', best: true },
-        { id: 'pas-6', name: 'Pineapple Pudding Pastry', category: 'Pastries & Desserts', price: 70, tag: 'Creamy Dessert', best: false },
-        { id: 'pas-7', name: 'Truffle Pastry', category: 'Pastries & Desserts', price: 85, tag: 'Rich Dark Chocolate', best: true },
-        { id: 'pas-8', name: 'Chocolate Crunch Pastry', category: 'Pastries & Desserts', price: 90, tag: 'Crunchy Chocolate', best: false },
-        { id: 'pas-9', name: 'Kitkat Pudding', category: 'Pastries & Desserts', price: 100, tag: 'Kids Favourite', best: false },
-
-        // Pizza
-        { id: 'piz-1', name: 'Sandwich Pizza', category: 'Pizza', price: 100, tag: 'Quick Cafe Bite', best: false },
-        { id: 'piz-2', name: 'Veg Pizza', category: 'Pizza', price: 170, tag: 'Classic Veggies', best: false },
-        { id: 'piz-3', name: 'Corn Pizza', category: 'Pizza', price: 195, tag: 'Sweet Corn & Cheese', best: true },
-        { id: 'piz-4', name: 'Mushroom Pizza', category: 'Pizza', price: 210, tag: 'Fresh Mushroom', best: false },
-        { id: 'piz-5', name: 'Baby Corn Pizza', category: 'Pizza', price: 240, tag: 'Loaded Veg', best: false },
-
-        // Burgers & Rolls
-        { id: 'bur-1', name: 'Paneer Burger', category: 'Burgers & Rolls', price: 90, tag: 'Crispy Veg Patty', best: true },
-        { id: 'bur-2', name: 'Cheese Burger', category: 'Burgers & Rolls', price: 105, tag: 'Melted Cheese', best: false },
-        { id: 'bur-3', name: 'Pineapple Burger', category: 'Burgers & Rolls', price: 105, tag: 'Sweet & Tangy', best: false },
-        { id: 'bur-4', name: 'Paneer Roll', category: 'Burgers & Rolls', price: 90, tag: 'Spiced Paneer Wrap', best: true },
-        { id: 'bur-5', name: 'Corn Roll', category: 'Burgers & Rolls', price: 100, tag: 'Cheesy Corn Wrap', best: false },
-
-        // Snacks & Momos
-        { id: 'snk-1', name: 'Aloo Patties', category: 'Snacks & Momos', price: 30, tag: 'Bestseller • Flaky Puff', best: true },
-        { id: 'snk-2', name: 'Paneer Patties', category: 'Snacks & Momos', price: 35, tag: 'Fresh Baked Puff', best: true },
-        { id: 'snk-3', name: 'Veg Momos', category: 'Snacks & Momos', price: 55, tag: 'Steamed • Spicy Dip', best: false },
-        { id: 'snk-4', name: 'Chilli Potato', category: 'Snacks & Momos', price: 55, tag: 'Crispy & Tangy', best: true },
-        { id: 'snk-5', name: 'French Fry', category: 'Snacks & Momos', price: 65, tag: 'Golden Salted', best: false },
-        { id: 'snk-6', name: 'Fry Veg Momos', category: 'Snacks & Momos', price: 65, tag: 'Crunchy Fried', best: false },
-        { id: 'snk-7', name: 'Paneer Momos', category: 'Snacks & Momos', price: 85, tag: 'Soft Paneer Filling', best: false },
-        { id: 'snk-8', name: 'Fry Paneer Momos', category: 'Snacks & Momos', price: 90, tag: 'Crispy Paneer', best: false },
-        { id: 'snk-9', name: 'Paneer Strips', category: 'Snacks & Momos', price: 105, tag: 'Crunchy Starter', best: false },
-
-        // Chinese & Mains
-        { id: 'chn-1', name: 'Manchurian Chowmein', category: 'Chinese & Mains', price: 65, tag: 'Street Style Combo', best: false },
-        { id: 'chn-2', name: 'Paneer Chowmein', category: 'Chinese & Mains', price: 70, tag: 'Wok Tossed Noodles', best: true },
-        { id: 'chn-3', name: 'Veg Manchurian Dry', category: 'Chinese & Mains', price: 70, tag: 'Crispy Veg Balls', best: false },
-        { id: 'chn-4', name: 'Veg Manchurian Gravy', category: 'Chinese & Mains', price: 85, tag: 'Rich Indo-Chinese', best: false },
-        { id: 'chn-5', name: 'Mix Chowmein', category: 'Chinese & Mains', price: 85, tag: 'Loaded Veggies', best: false },
-        { id: 'chn-6', name: 'Paneer Fried Rice', category: 'Chinese & Mains', price: 100, tag: 'Aromatic Wok Rice', best: false },
-        { id: 'chn-7', name: 'Paneer Chilli Dry', category: 'Chinese & Mains', price: 100, tag: 'Spicy Starter', best: true },
-        { id: 'chn-8', name: 'Chilli Paneer', category: 'Chinese & Mains', price: 110, tag: 'Signature Gravy', best: false },
-        { id: 'chn-9', name: 'Mix Fried Rice', category: 'Chinese & Mains', price: 110, tag: 'Hearty Veg Meal', best: false }
-      ];
+      const MENU_ITEMS = window.HC_MENU;
 
       const CATEGORIES = ['All', 'Cakes', 'Pastries & Desserts', 'Pizza', 'Burgers & Rolls', 'Snacks & Momos', 'Chinese & Mains'];
 
@@ -1948,6 +1922,70 @@
           chefBubble.classList.add('hidden');
         });
       }
+
+      // ===== Table QR + Kitchen order + live tracking + UPI pay QR =====
+      (function () {
+        const CFG = window.HC_CONFIG || {};
+        const ORD_KEY = 'hc_orders_v1', MINE_KEY = 'hc_my_order_v1';
+        const params = new URLSearchParams(location.search);
+        const tableNo = (params.get('table') || '').replace(/[^\w\- ]/g, '').slice(0, 10);
+        if (params.get('outlet')) { const o = CFG.OUTLETS && CFG.OUTLETS.find(x => x.toLowerCase().includes(params.get('outlet').toLowerCase())); if (o) { state.activeOutlet = o; renderCart(); } }
+        if (tableNo) {
+          state.fulfillment = 'Dine-in Table ' + tableNo;
+          document.getElementById('tableBannerText').textContent = 'Table ' + tableNo;
+          document.getElementById('tableBanner').classList.remove('hidden');
+          document.getElementById('placeOrderLabel').textContent = 'Place Order — Table ' + tableNo;
+        }
+        const $ = id => document.getElementById(id);
+        const getOrders = () => { try { return JSON.parse(localStorage.getItem(ORD_KEY) || '[]'); } catch (e) { return []; } };
+        const STEPS = [['new', '📝 Received'], ['preparing', '👨‍🍳 Cooking'], ['ready', '🔔 Ready'], ['paid', '✅ Paid']];
+
+        function placeOrder() {
+          const items = Object.values(state.cart);
+          if (!items.length) return showToast('Pehle bag me items add karein.');
+          const orders = getOrders();
+          const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+          const id = 'HC' + String(Date.now()).slice(-6);
+          const order = { id, ts: Date.now(), table: tableNo, outlet: state.activeOutlet, mode: state.fulfillment,
+            items: items.map(i => ({ id: i.id, name: i.name + (i.meta ? ' (' + i.meta + ')' : ''), price: i.price, qty: i.qty })),
+            total, status: 'new', pay: null, source: 'customer' };
+          orders.push(order);
+          localStorage.setItem(ORD_KEY, JSON.stringify(orders));
+          localStorage.setItem(MINE_KEY, id);
+          state.cart = {}; persistCart(); renderMenu(); renderCart(); closeCart();
+          openOrderModal();
+        }
+
+        function openOrderModal() {
+          const id = localStorage.getItem(MINE_KEY); const o = getOrders().find(x => x.id === id);
+          if (!o) return showToast('Koi active order nahi hai.');
+          $('orderModal').classList.remove('hidden'); renderOrderModal(o, true);
+        }
+        function renderOrderModal(o, rebuildQr) {
+          $('omId').textContent = 'Order #' + o.id + (o.table ? ' • Table ' + o.table : '');
+          const idx = STEPS.findIndex(s => s[0] === o.status);
+          $('omSteps').innerHTML = STEPS.map((s, i) => `<div class="rounded-xl py-2 ${i <= idx ? 'bg-emerald-600 text-white' : 'bg-sand text-slate-500'}">${s[1]}</div>`).join('');
+          $('omItems').innerHTML = o.items.map(i => `<div class="flex justify-between"><span>${i.name} × ${i.qty}</span><span>₹${i.price * i.qty}</span></div>`).join('');
+          $('omTotal').textContent = '₹' + o.total;
+          const canPay = CFG.UPI_ID && o.status !== 'paid';
+          $('omPay').classList.toggle('hidden', !canPay);
+          $('omNoUpi').classList.toggle('hidden', !!CFG.UPI_ID || o.status === 'paid');
+          if (canPay) {
+            const upi = `upi://pay?pa=${encodeURIComponent(CFG.UPI_ID)}&pn=${encodeURIComponent(CFG.UPI_NAME || 'Hot & Cool')}&am=${o.total}&cu=INR&tn=${encodeURIComponent('Order ' + o.id)}`;
+            $('omUpiLink').href = upi;
+            if (rebuildQr) { $('omQr').innerHTML = ''; if (window.QRCode) new QRCode($('omQr'), { text: upi, width: 168, height: 168 }); }
+          }
+        }
+        function refreshMine() {
+          const id = localStorage.getItem(MINE_KEY); const o = id && getOrders().find(x => x.id === id);
+          $('myOrderFab').classList.toggle('hidden', !o || o.status === 'paid');
+          if (o && !$('orderModal').classList.contains('hidden')) renderOrderModal(o, false);
+        }
+        $('placeOrderBtn').addEventListener('click', placeOrder);
+        $('myOrderFab').addEventListener('click', openOrderModal);
+        $('omClose').addEventListener('click', () => $('orderModal').classList.add('hidden'));
+        window.addEventListener('storage', refreshMine); setInterval(refreshMine, 3000); refreshMine();
+      })();
 
       runCountUps();
       if (window.lucide) window.lucide.createIcons();

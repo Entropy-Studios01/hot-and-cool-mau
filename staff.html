@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Hot & Cool — Owner / Staff Panel</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="./config.js"></script>
+<script src="./menu-data.js"></script>
+<script>
+tailwind.config = { theme: { extend: { colors: { cream:'#FDFBF7', sand:'#F5EFE6', tealbrand:'#0F3D3E', tealsoft:'#175456', terracotta:'#C86D3B', rosegold:'#E8C5B0', ink:'#1F2933' } } } };
+</script>
+<style>
+  body{background:#FDFBF7;color:#1F2933;font-family:Inter,system-ui,sans-serif}
+  .card{background:#fff;border:1px solid rgba(15,61,62,.1);border-radius:1rem;padding:1rem}
+  .inp{width:100%;padding:.55rem .75rem;border:1px solid #e2e8f0;border-radius:.75rem;background:#fff;font-size:.875rem}
+  .btn{padding:.5rem .9rem;border-radius:.75rem;font-size:.8rem;font-weight:700;background:#0F3D3E;color:#fff}
+  .btn.alt{background:#C86D3B}.btn.ghost{background:#fff;color:#0F3D3E;border:1px solid rgba(15,61,62,.2)}
+  .tab{padding:.5rem .9rem;border-radius:.75rem;font-size:.8rem;font-weight:700;white-space:nowrap;color:#0F3D3E;background:#fff;border:1px solid rgba(15,61,62,.15)}
+  .tab.on{background:#0F3D3E;color:#fff}
+  .pill{font-size:.7rem;font-weight:700;padding:.15rem .55rem;border-radius:999px}
+  @media print{ .noprint{display:none!important} body{background:#fff} }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="min-h-screen flex items-center justify-center p-4">
+  <div class="card w-full max-w-sm space-y-4 text-center">
+    <div class="font-serif text-2xl font-bold text-tealbrand">Hot &amp; Cool</div>
+    <div class="text-sm text-slate-500">Owner / Staff Login</div>
+    <select id="roleSel" class="inp">
+      <option value="owner">Owner (sab kuch)</option>
+      <option value="waiter">Waiter (orders)</option>
+      <option value="kitchen">Kitchen (kitchen screen)</option>
+    </select>
+    <input id="pinInp" type="password" inputmode="numeric" placeholder="PIN" class="inp text-center tracking-widest" />
+    <button id="loginBtn" class="btn w-full py-3">Login</button>
+    <div id="loginErr" class="text-xs text-red-600 hidden">Galat PIN</div>
+    <a href="./index.html" class="block text-xs text-slate-400">← Website par wapas</a>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden max-w-6xl mx-auto p-3 sm:p-5 space-y-4">
+  <div class="flex items-center justify-between gap-2 noprint">
+    <div><div class="font-serif text-xl font-bold text-tealbrand">Hot &amp; Cool Panel</div><div id="roleLbl" class="text-xs text-slate-500"></div></div>
+    <div class="flex items-center gap-2">
+      <select id="outletSel" class="inp !w-auto text-xs"></select>
+      <button id="logoutBtn" class="btn ghost">Logout</button>
+    </div>
+  </div>
+  <div id="tabs" class="flex gap-2 overflow-x-auto pb-1 noprint"></div>
+  <div id="view"></div>
+</div>
+
+<script>
+(function () {
+  const CFG = window.HC_CONFIG || {};
+  const K = { ord:'hc_orders_v1', exp:'hc_expenses_v1', stk:'hc_stock_v1', stf:'hc_staff_v1', day:'hc_dayclose_v1' };
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const dkey = ts => { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const today = () => dkey(Date.now());
+  const PINS = { owner: CFG.OWNER_PIN || '1234', waiter: CFG.WAITER_PIN || '2222', kitchen: CFG.KITCHEN_PIN || '3333' };
+  const TABS = { owner: ['dash','orders','neworder','stock','expenses','staff','report','qr'], waiter: ['orders','neworder'], kitchen: ['orders'] };
+  const TAB_LBL = { dash:'📊 Dashboard', orders:'🍳 Orders / Billing', neworder:'➕ Naya Order', stock:'📦 Stock', expenses:'💸 Kharcha', staff:'👥 Staff', report:'📅 Monthly Report', qr:'🔳 Table QR' };
+  let role = null, tab = null, outlet = 'ALL', lastNewCount = null;
+
+  // ---------- login ----------
+  $('loginBtn').onclick = () => {
+    const r = $('roleSel').value;
+    if ($('pinInp').value === PINS[r]) { role = r; sessionStorage.setItem('hc_role', r); start(); } else $('loginErr').classList.remove('hidden');
+  };
+  $('pinInp').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+  $('logoutBtn').onclick = () => { sessionStorage.removeItem('hc_role'); location.reload(); };
+  const saved = sessionStorage.getItem('hc_role'); if (saved && PINS[saved]) { role = saved; start(); }
+
+  function start() {
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+    $('roleLbl').textContent = { owner:'Owner', waiter:'Waiter', kitchen:'Kitchen' }[role] + ' login';
+    $('outletSel').innerHTML = '<option value="ALL">Sab outlets</option>' + (CFG.OUTLETS || []).map(o => `<option>${esc(o)}</option>`).join('');
+    $('outletSel').onchange = e => { outlet = e.target.value; render(); };
+    tab = TABS[role][0]; renderTabs(); render();
+    setInterval(() => { if (tab === 'orders') render(true); }, 4000);
+    window.addEventListener('storage', () => { if (tab === 'orders') render(true); });
+  }
+  function renderTabs() {
+    $('tabs').innerHTML = TABS[role].map(t => `<button class="tab ${t === tab ? 'on' : ''}" data-t="${t}">${TAB_LBL[t]}</button>`).join('');
+    $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; renderTabs(); render(); });
+  }
+  const inOutlet = o => outlet === 'ALL' || !o.outlet || o.outlet === outlet;
+  function render(soft) {
+    const v = $('view');
+    ({ dash, orders, neworder, stock, expenses, staff, report, qr }[tab])(v, soft);
+    if (window.lucide) window.lucide.createIcons();
+  }
+  function beep() { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.value = .15; o.start(); setTimeout(() => { o.stop(); c.close(); }, 350); } catch (e) {} }
+
+  // ---------- computations ----------
+  const paidOrders = () => load(K.ord, []).filter(o => o.status === 'paid' && inOutlet(o));
+  const salesOn = d => paidOrders().filter(o => dkey(o.paidTs || o.ts) === d).reduce((s, o) => s + o.total, 0);
+  const expOn = d => load(K.exp, []).filter(e => dkey(e.ts) === d && (outlet === 'ALL' || !e.outlet || e.outlet === outlet)).reduce((s, e) => s + e.amt, 0);
+
+  // ---------- DASHBOARD ----------
+  function dash(v) {
+    const t = today(), orders = load(K.ord, []).filter(inOutlet);
+    const sale = salesOn(t), ex = expOn(t);
+    const open = orders.filter(o => o.status !== 'paid').length;
+    const stock = load(K.stk, []); const low = stock.filter(s => +s.qty <= +s.min);
+    const dues = load(K.exp, []).filter(e => e.vendor && !e.paid).reduce((s, e) => s + e.amt, 0);
+    const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return dkey(d); });
+    const vals = days.map(salesOn), mx = Math.max(...vals, 1);
+    const paid = paidOrders().filter(o => dkey(o.paidTs || o.ts) === t);
+    const by = { cash:0, upi:0, card:0 }; paid.forEach(o => by[o.pay] = (by[o.pay] || 0) + o.total);
+    v.innerHTML = `
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      ${[['Aaj ki Sale', money(sale), 'text-emerald-700'], ['Aaj ka Kharcha', money(ex), 'text-red-600'], ['Aaj ka Profit', money(sale - ex), sale - ex >= 0 ? 'text-tealbrand' : 'text-red-600'], ['Open Orders', open, 'text-terracotta']]
+        .map(c => `<div class="card"><div class="text-xs text-slate-500">${c[0]}</div><div class="text-2xl font-bold ${c[2]}">${c[1]}</div></div>`).join('')}
+    </div>
+    <div class="grid lg:grid-cols-3 gap-3 mt-3">
+      <div class="card lg:col-span-2"><div class="font-bold text-sm text-tealbrand mb-3">Pichhle 7 din ki sale</div>
+        <div class="flex items-end gap-2 h-40">${vals.map((x, i) => `<div class="flex-1 flex flex-col items-center justify-end h-full"><div class="text-[10px] text-slate-500">${x ? money(x) : ''}</div><div class="w-full rounded-t-lg bg-tealbrand" style="height:${Math.max(x / mx * 100, 2)}%"></div><div class="text-[10px] mt-1 text-slate-500">${days[i].slice(8)}</div></div>`).join('')}</div></div>
+      <div class="card space-y-2"><div class="font-bold text-sm text-tealbrand">Aaj payment mode</div>
+        ${['cash','upi','card'].map(m => `<div class="flex justify-between text-sm"><span class="uppercase">${m}</span><b>${money(by[m] || 0)}</b></div>`).join('')}
+        <div class="border-t pt-2 text-xs text-slate-500">Vendor baaki: <b class="text-red-600">${money(dues)}</b></div>
+        <button id="dayCloseBtn" class="btn alt w-full mt-2">🔒 Day Closing karein</button>
+      </div>
+    </div>
+    <div class="card mt-3"><div class="font-bold text-sm text-tealbrand mb-2">⚠️ Low stock alert (${low.length})</div>
+      ${low.length ? low.map(s => `<span class="pill bg-red-50 text-red-700 mr-1.5 mb-1 inline-block">${esc(s.name)}: ${s.qty} ${esc(s.unit)} (min ${s.min})</span>`).join('') : '<div class="text-sm text-slate-500">Sab stock theek hai ✅</div>'}</div>
+    <div class="card mt-3"><div class="font-bold text-sm text-tealbrand mb-2">Day closing history</div>
+      ${load(K.day, []).slice(-5).reverse().map(d => `<div class="text-sm flex justify-between border-b py-1"><span>${d.date}</span><span>Sale ${money(d.total)} • Kharcha ${money(d.expenses)} • Profit ${money(d.total - d.expenses)}</span></div>`).join('') || '<div class="text-sm text-slate-500">Abhi koi closing nahi.</div>'}</div>`;
+    $('dayCloseBtn').onclick = () => {
+      const open2 = load(K.ord, []).filter(o => o.status !== 'paid' && inOutlet(o)).length;
+      if (open2 && !confirm(open2 + ' order abhi unpaid hain. Phir bhi closing?')) return;
+      const note = prompt('Cash in drawer (gina hua) ₹ — optional note:', '') ?? '';
+      const days = load(K.day, []).filter(d => d.date !== t);
+      days.push({ date: t, cash: by.cash, upi: by.upi, card: by.card, total: sale, expenses: ex, note });
+      save(K.day, days); render();
+    };
+  }
+
+  // ---------- ORDERS / KITCHEN / BILLING ----------
+  const NEXT = { new: ['preparing', '👨‍🍳 Cooking shuru'], preparing: ['ready', '🔔 Ready'], ready: ['paid', null] };
+  const COL = { new:'bg-amber-100 text-amber-800', preparing:'bg-blue-100 text-blue-800', ready:'bg-emerald-100 text-emerald-800', paid:'bg-slate-100 text-slate-600' };
+  function orders(v, soft) {
+    const all = load(K.ord, []).filter(inOutlet);
+    const newCount = all.filter(o => o.status === 'new').length;
+    if (lastNewCount !== null && newCount > lastNewCount) beep();
+    lastNewCount = newCount;
+    const active = all.filter(o => o.status !== 'paid').sort((a, b) => a.ts - b.ts);
+    const done = all.filter(o => o.status === 'paid' && dkey(o.paidTs || o.ts) === today()).sort((a, b) => b.ts - a.ts);
+    v.innerHTML = `<div class="font-bold text-tealbrand mb-2">Live Orders (${active.length}) <span class="text-xs font-normal text-slate-400">— nayi order par beep aayegi</span></div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${active.map(card).join('') || '<div class="text-sm text-slate-500">Koi open order nahi.</div>'}</div>
+    <div class="font-bold text-tealbrand mt-5 mb-2">Aaj ke paid bills (${done.length})</div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${done.map(card).join('')}</div>`;
+    v.querySelectorAll('[data-adv]').forEach(b => b.onclick = () => { const os = load(K.ord, []), o = os.find(x => x.id === b.dataset.adv); o.status = NEXT[o.status][0]; save(K.ord, os); render(); });
+    v.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => { const [id, m] = b.dataset.pay.split('|'); const os = load(K.ord, []), o = os.find(x => x.id === id); o.status = 'paid'; o.pay = m; o.paidTs = Date.now(); save(K.ord, os); deductStock(o); render(); });
+    v.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Order cancel/delete?')) return; save(K.ord, load(K.ord, []).filter(x => x.id !== b.dataset.del)); render(); });
+    v.querySelectorAll('[data-print]').forEach(b => b.onclick = () => printBill(load(K.ord, []).find(x => x.id === b.dataset.print)));
+  }
+  function card(o) {
+    const mins = Math.max(0, Math.round((Date.now() - o.ts) / 60000));
+    const nx = NEXT[o.status];
+    return `<div class="card space-y-2"><div class="flex items-center justify-between"><b class="text-tealbrand">#${o.id}${o.table ? ' • Table ' + esc(o.table) : ''}</b><span class="pill ${COL[o.status]}">${o.status.toUpperCase()}</span></div>
+      <div class="text-[11px] text-slate-500">${esc(o.mode || '')} • ${esc(o.outlet || '')} • ${mins} min pehle</div>
+      <div class="text-sm">${o.items.map(i => `<div class="flex justify-between"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price * i.qty)}</span></div>`).join('')}</div>
+      <div class="flex justify-between font-bold border-t pt-1"><span>Total</span><span>${money(o.total)}</span></div>
+      ${o.status === 'paid' ? `<div class="text-xs text-slate-500">Paid via ${(o.pay || '').toUpperCase()}</div><button class="btn ghost w-full" data-print="${o.id}">🖨️ Bill print</button>` :
+        (nx && nx[1] ? `<button class="btn w-full" data-adv="${o.id}">${nx[1]}</button>` : '') +
+        (role !== 'kitchen' ? `<div class="grid grid-cols-3 gap-1.5"><button class="btn alt" data-pay="${o.id}|cash">Cash</button><button class="btn alt" data-pay="${o.id}|upi">UPI</button><button class="btn alt" data-pay="${o.id}|card">Card</button></div>
+        <div class="flex gap-2"><button class="btn ghost flex-1" data-print="${o.id}">🖨️ Bill</button>${role === 'owner' ? `<button class="btn ghost" data-del="${o.id}">🗑️</button>` : ''}</div>` : '')}
+    </div>`;
+  }
+  function printBill(o) {
+    const w = window.open('', '_blank', 'width=380,height=600');
+    w.document.write(`<html><body style="font-family:monospace;width:300px"><h3 style="text-align:center;margin:4px">Hot &amp; Cool</h3><div style="text-align:center;font-size:12px">${esc(o.outlet || '')}</div><hr>
+      <div>Bill #${o.id} ${o.table ? '• Table ' + esc(o.table) : ''}</div><div>${new Date(o.ts).toLocaleString('en-IN')}</div><hr>
+      ${o.items.map(i => `<div style="display:flex;justify-content:space-between"><span>${esc(i.name)} x${i.qty}</span><span>${i.price * i.qty}</span></div>`).join('')}<hr>
+      <div style="display:flex;justify-content:space-between"><b>TOTAL</b><b>Rs ${o.total}</b></div><div>${o.pay ? 'Paid: ' + o.pay.toUpperCase() : 'Unpaid'}</div><hr><div style="text-align:center">Dhanyavaad! Phir aaiye 🙏</div></body></html>`);
+    w.document.close(); w.print();
+  }
+  // simple stock auto-deduct: if a stock item name matches a menu item name, reduce by qty
+  function deductStock(o) {
+    const st = load(K.stk, []); let ch = false;
+    o.items.forEach(i => { const s = st.find(x => x.name.toLowerCase() === i.name.toLowerCase()); if (s) { s.qty = Math.max(0, +s.qty - i.qty); ch = true; } });
+    if (ch) save(K.stk, st);
+  }
+
+  // ---------- NEW ORDER (waiter) ----------
+  let draft = {};
+  function neworder(v) {
+    const cats = [...new Set(window.HC_MENU.map(m => m.category))];
+    const total = Object.values(draft).reduce((s, i) => s + i.price * i.qty, 0);
+    v.innerHTML = `<div class="grid lg:grid-cols-3 gap-3"><div class="lg:col-span-2 card space-y-3">
+      <input id="noSearch" class="inp" placeholder="Item search..." />
+      <div id="noList" class="grid grid-cols-2 md:grid-cols-3 gap-2 max-h-[60vh] overflow-y-auto"></div></div>
+      <div class="card space-y-2"><div class="font-bold text-tealbrand">Naya Order</div>
+        <select id="noTable" class="inp"><option value="">Takeaway / Counter</option>${[...Array(30)].map((_, i) => `<option value="${i + 1}">Table ${i + 1}</option>`).join('')}</select>
+        <div id="noCart" class="text-sm space-y-1"></div>
+        <div class="flex justify-between font-bold border-t pt-2"><span>Total</span><span>${money(total)}</span></div>
+        <button id="noSend" class="btn alt w-full py-3">Kitchen ko bhejein</button></div></div>`;
+    const draw = () => {
+      const q = $('noSearch').value.toLowerCase();
+      $('noList').innerHTML = window.HC_MENU.filter(m => m.name.toLowerCase().includes(q)).map(m => `<button class="text-left p-2 rounded-xl border border-slate-200 hover:bg-sand" data-add="${m.id}"><div class="text-sm font-semibold">${esc(m.name)}</div><div class="text-xs text-terracotta font-bold">${money(m.price)}</div></button>`).join('');
+      $('noList').querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const m = window.HC_MENU.find(x => x.id === b.dataset.add); draft[m.id] = draft[m.id] || { id: m.id, name: m.name, price: m.price, qty: 0 }; draft[m.id].qty++; neworder(v); });
+    };
+    $('noSearch').oninput = draw; draw();
+    $('noCart').innerHTML = Object.values(draft).map(i => `<div class="flex justify-between items-center"><span>${esc(i.name)}</span><span class="inline-flex items-center gap-1"><button class="btn ghost !px-2 !py-0.5" data-m="${i.id}">−</button>${i.qty}<button class="btn ghost !px-2 !py-0.5" data-p="${i.id}">+</button></span></div>`).join('') || '<div class="text-slate-400">Item chunein</div>';
+    v.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (--draft[b.dataset.m].qty <= 0) delete draft[b.dataset.m]; neworder(v); });
+    v.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { draft[b.dataset.p].qty++; neworder(v); });
+    $('noSend').onclick = () => {
+      const items = Object.values(draft); if (!items.length) return;
+      const tb = $('noTable').value; const os = load(K.ord, []);
+      os.push({ id: 'HC' + String(Date.now()).slice(-6), ts: Date.now(), table: tb, outlet: outlet === 'ALL' ? (CFG.OUTLETS || [])[0] : outlet, mode: tb ? 'Dine-in Table ' + tb : 'Counter', items, total, status: 'new', pay: null, source: 'waiter' });
+      save(K.ord, os); draft = {}; tab = 'orders'; renderTabs(); render();
+    };
+  }
+
+  // ---------- STOCK ----------
+  function stock(v) {
+    const st = load(K.stk, []);
+    v.innerHTML = `<div class="card space-y-3"><div class="font-bold text-tealbrand">Live Stock</div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2"><input id="sN" class="inp col-span-2" placeholder="Item (e.g. Maida)" /><input id="sQ" type="number" class="inp" placeholder="Qty" /><input id="sU" class="inp" placeholder="Unit (kg/pcs)" /><input id="sM" type="number" class="inp" placeholder="Min alert (${CFG.LOW_STOCK_DEFAULT || 5})" /></div>
+      <button id="sAdd" class="btn">Add / Update</button>
+      <div class="overflow-x-auto"><table class="w-full text-sm"><tr class="text-left text-xs text-slate-500"><th>Item</th><th>Qty</th><th>Min</th><th></th></tr>
+      ${st.map(s => `<tr class="border-t ${+s.qty <= +s.min ? 'bg-red-50' : ''}"><td class="py-1.5">${esc(s.name)} ${+s.qty <= +s.min ? '<span class="pill bg-red-100 text-red-700">LOW</span>' : ''}</td><td><button class="btn ghost !px-2 !py-0.5" data-sd="${s.id}">−</button> <b>${s.qty}</b> ${esc(s.unit)} <button class="btn ghost !px-2 !py-0.5" data-su="${s.id}">+</button></td><td>${s.min}</td><td><button data-sx="${s.id}">🗑️</button></td></tr>`).join('') || '<tr><td class="text-slate-500 py-3">Abhi koi stock item nahi.</td></tr>'}</table></div>
+      <div class="text-[11px] text-slate-400">Tip: stock item ka naam menu item jaisa rakhein (e.g. "Veg Momos") to bill paid hote hi qty apne aap ghat jayegi.</div></div>`;
+    $('sAdd').onclick = () => { const n = $('sN').value.trim(); if (!n) return; const a = load(K.stk, []); const ex = a.find(x => x.name.toLowerCase() === n.toLowerCase());
+      const rec = { id: ex ? ex.id : 's' + Date.now(), name: n, qty: +$('sQ').value || 0, unit: $('sU').value || 'pcs', min: $('sM').value === '' ? (CFG.LOW_STOCK_DEFAULT || 5) : +$('sM').value };
+      if (ex) Object.assign(ex, rec); else a.push(rec); save(K.stk, a); render(); };
+    const adj = (id, d) => { const a = load(K.stk, []); const s = a.find(x => x.id === id); s.qty = Math.max(0, +s.qty + d); save(K.stk, a); render(); };
+    v.querySelectorAll('[data-sd]').forEach(b => b.onclick = () => adj(b.dataset.sd, -1));
+    v.querySelectorAll('[data-su]').forEach(b => b.onclick = () => adj(b.dataset.su, 1));
+    v.querySelectorAll('[data-sx]').forEach(b => b.onclick = () => { save(K.stk, load(K.stk, []).filter(x => x.id !== b.dataset.sx)); render(); });
+  }
+
+  // ---------- EXPENSES / VENDORS ----------
+  const EXP_CATS = ['Raw material', 'Gas / Bijli', 'Rent', 'Salary', 'Packaging', 'Repair', 'Marketing', 'Other'];
+  function expenses(v) {
+    const ex = load(K.exp, []).filter(e => outlet === 'ALL' || !e.outlet || e.outlet === outlet).sort((a, b) => b.ts - a.ts);
+    const dues = ex.filter(e => e.vendor && !e.paid);
+    v.innerHTML = `<div class="grid lg:grid-cols-3 gap-3"><div class="card space-y-2"><div class="font-bold text-tealbrand">Kharcha add karein</div>
+      <select id="eC" class="inp">${EXP_CATS.map(c => `<option>${c}</option>`).join('')}</select>
+      <input id="eA" type="number" class="inp" placeholder="Amount ₹" /><input id="eV" class="inp" placeholder="Vendor (optional)" /><input id="eN" class="inp" placeholder="Note" />
+      <label class="text-xs flex items-center gap-2"><input id="eP" type="checkbox" checked /> Paid (uncheck = vendor ka udhaar)</label>
+      <button id="eAdd" class="btn w-full">Save</button>
+      <div class="border-t pt-2 text-xs font-bold text-red-600">Vendor dues: ${money(dues.reduce((s, e) => s + e.amt, 0))}</div>
+      ${dues.map(e => `<div class="text-xs flex justify-between items-center"><span>${esc(e.vendor)} ${money(e.amt)}</span><button class="btn ghost !py-0.5" data-pd="${e.id}">Paid ✓</button></div>`).join('')}</div>
+      <div class="card lg:col-span-2"><div class="font-bold text-tealbrand mb-2">Kharcha list</div><div class="overflow-x-auto"><table class="w-full text-sm">
+      ${ex.slice(0, 80).map(e => `<tr class="border-t"><td class="py-1.5">${dkey(e.ts)}</td><td>${esc(e.cat)}</td><td>${esc(e.vendor || '')} ${esc(e.note || '')} ${e.vendor && !e.paid ? '<span class="pill bg-red-100 text-red-700">UDHAAR</span>' : ''}</td><td class="text-right font-bold">${money(e.amt)}</td><td><button data-dx="${e.id}">🗑️</button></td></tr>`).join('') || '<tr><td class="text-slate-500">Koi kharcha nahi.</td></tr>'}</table></div></div></div>`;
+    $('eAdd').onclick = () => { const amt = +$('eA').value; if (!amt) return; const a = load(K.exp, []); a.push({ id: 'e' + Date.now(), ts: Date.now(), cat: $('eC').value, amt, vendor: $('eV').value.trim(), note: $('eN').value.trim(), paid: $('eP').checked, outlet: outlet === 'ALL' ? '' : outlet }); save(K.exp, a); render(); };
+    v.querySelectorAll('[data-pd]').forEach(b => b.onclick = () => { const a = load(K.exp, []); a.find(x => x.id === b.dataset.pd).paid = true; save(K.exp, a); render(); });
+    v.querySelectorAll('[data-dx]').forEach(b => b.onclick = () => { save(K.exp, load(K.exp, []).filter(x => x.id !== b.dataset.dx)); render(); });
+  }
+
+  // ---------- STAFF ----------
+  function staff(v) {
+    const st = load(K.stf, []), t = today(), month = t.slice(0, 7);
+    v.innerHTML = `<div class="card space-y-3"><div class="font-bold text-tealbrand">Staff, Attendance &amp; Salary</div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2"><input id="fN" class="inp" placeholder="Naam" /><input id="fR" class="inp" placeholder="Role (Cook/Waiter)" /><select id="fS" class="inp"><option>Morning</option><option>Evening</option><option>Full day</option></select><input id="fM" type="number" class="inp" placeholder="Monthly salary ₹" /><button id="fAdd" class="btn">Add</button></div>
+      <div class="overflow-x-auto"><table class="w-full text-sm"><tr class="text-left text-xs text-slate-500"><th>Naam</th><th>Shift</th><th>Aaj (${t.slice(8)})</th><th>Is mahine</th><th>Salary banti hai</th><th></th></tr>
+      ${st.map(s => { const days = Object.entries(s.att || {}).filter(([d]) => d.startsWith(month)); const p = days.filter(x => x[1] === 'P').length + days.filter(x => x[1] === 'H').length * .5; const dim = new Date(+month.slice(0, 4), +month.slice(5), 0).getDate();
+        return `<tr class="border-t"><td class="py-1.5"><b>${esc(s.name)}</b><div class="text-[11px] text-slate-500">${esc(s.role)}</div></td><td>${esc(s.shift)}</td>
+        <td><div class="inline-flex gap-1">${['P','H','A'].map(k => `<button class="btn ${(s.att || {})[t] === k ? '' : 'ghost'} !px-2 !py-0.5" data-at="${s.id}|${k}">${k}</button>`).join('')}</div></td><td>${p} din</td><td><b>${money(s.salary * p / dim)}</b> <span class="text-[11px] text-slate-400">/ ${money(s.salary)}</span></td><td><button data-fx="${s.id}">🗑️</button></td></tr>`; }).join('') || '<tr><td class="text-slate-500 py-3">Staff add karein.</td></tr>'}</table></div>
+      <div class="text-[11px] text-slate-400">P = Present, H = Half day, A = Absent</div></div>`;
+    $('fAdd').onclick = () => { const n = $('fN').value.trim(); if (!n) return; const a = load(K.stf, []); a.push({ id: 'f' + Date.now(), name: n, role: $('fR').value, shift: $('fS').value, salary: +$('fM').value || 0, att: {} }); save(K.stf, a); render(); };
+    v.querySelectorAll('[data-at]').forEach(b => b.onclick = () => { const [id, k] = b.dataset.at.split('|'); const a = load(K.stf, []); const s = a.find(x => x.id === id); s.att = s.att || {}; s.att[t] = k; save(K.stf, a); render(); });
+    v.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { if (confirm('Staff hata dein?')) { save(K.stf, load(K.stf, []).filter(x => x.id !== b.dataset.fx)); render(); } });
+  }
+
+  // ---------- MONTHLY REPORT ----------
+  function report(v) {
+    const m = (v._m || today().slice(0, 7));
+    v.innerHTML = `<div class="card space-y-3"><div class="flex items-center gap-2"><div class="font-bold text-tealbrand">Monthly Report</div><input id="rM" type="month" class="inp !w-auto" value="${m}" /></div><div id="rBody"></div></div>`;
+    const orders = paidOrders().filter(o => dkey(o.paidTs || o.ts).startsWith(m));
+    const sale = orders.reduce((s, o) => s + o.total, 0);
+    const exps = load(K.exp, []).filter(e => dkey(e.ts).startsWith(m) && (outlet === 'ALL' || !e.outlet || e.outlet === outlet));
+    const exTot = exps.reduce((s, e) => s + e.amt, 0);
+    const byCat = {}; exps.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.amt);
+    const items = {}; orders.forEach(o => o.items.forEach(i => { items[i.name] = items[i.name] || { q: 0, r: 0 }; items[i.name].q += i.qty; items[i.name].r += i.qty * i.price; }));
+    const top = Object.entries(items).sort((a, b) => b[1].r - a[1].r).slice(0, 10);
+    const pay = { cash: 0, upi: 0, card: 0 }; orders.forEach(o => pay[o.pay] = (pay[o.pay] || 0) + o.total);
+    const dim = new Date(+m.slice(0, 4), +m.slice(5), 0).getDate();
+    const sal = load(K.stf, []).reduce((s, f) => { const d = Object.entries(f.att || {}).filter(([k]) => k.startsWith(m)); const p = d.filter(x => x[1] === 'P').length + d.filter(x => x[1] === 'H').length * .5; return s + f.salary * p / dim; }, 0);
+    $('rBody').innerHTML = `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="card"><div class="text-xs text-slate-500">Total Sale</div><div class="text-xl font-bold text-emerald-700">${money(sale)}</div><div class="text-[11px]">${orders.length} bills</div></div>
+      <div class="card"><div class="text-xs text-slate-500">Kharcha</div><div class="text-xl font-bold text-red-600">${money(exTot)}</div></div>
+      <div class="card"><div class="text-xs text-slate-500">Staff salary (attendance se)</div><div class="text-xl font-bold">${money(sal)}</div></div>
+      <div class="card"><div class="text-xs text-slate-500">Net Profit (sale − kharcha − salary*)</div><div class="text-xl font-bold text-tealbrand">${money(sale - exTot - sal)}</div><div class="text-[10px] text-slate-400">*agar salary kharcha me bhi daali hai to double count na karein</div></div></div>
+      <div class="grid lg:grid-cols-3 gap-3 mt-3"><div class="card"><b class="text-sm">Payment mode</b>${Object.entries(pay).map(([k, x]) => `<div class="flex justify-between text-sm"><span class="uppercase">${k}</span>${money(x)}</div>`).join('')}</div>
+      <div class="card"><b class="text-sm">Kharcha category-wise</b>${Object.entries(byCat).map(([k, x]) => `<div class="flex justify-between text-sm"><span>${esc(k)}</span>${money(x)}</div>`).join('') || '<div class="text-sm text-slate-400">—</div>'}</div>
+      <div class="card"><b class="text-sm">Top 10 items</b>${top.map(([n, x]) => `<div class="flex justify-between text-sm"><span>${esc(n)} ×${x.q}</span>${money(x.r)}</div>`).join('') || '<div class="text-sm text-slate-400">—</div>'}</div></div>
+      <div class="flex gap-2 mt-3 noprint"><button id="rCsv" class="btn">⬇️ CSV (Excel) download</button><button id="rPrint" class="btn ghost">🖨️ Print</button></div>`;
+    $('rM').onchange = e => { v._m = e.target.value; report(v); };
+    $('rPrint').onclick = () => window.print();
+    $('rCsv').onclick = () => {
+      const rows = [['Type', 'Date', 'Ref', 'Detail', 'Amount', 'Mode']];
+      orders.forEach(o => rows.push(['SALE', dkey(o.paidTs || o.ts), o.id, o.items.map(i => i.name + 'x' + i.qty).join('; '), o.total, o.pay]));
+      exps.forEach(e => rows.push(['EXPENSE', dkey(e.ts), e.id, e.cat + ' ' + (e.vendor || '') + ' ' + (e.note || ''), e.amt, e.paid ? 'paid' : 'udhaar']));
+      const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'hot-and-cool-' + m + '.csv'; a.click();
+    };
+  }
+
+  // ---------- TABLE QR ----------
+  function qr(v) {
+    const base = location.href.replace(/staff\.html.*$/, 'index.html');
+    v.innerHTML = `<div class="card space-y-3"><div class="font-bold text-tealbrand">Table QR codes (customer scan karke order karega)</div>
+      <div class="flex gap-2 items-center noprint"><input id="qN" type="number" min="1" max="60" value="10" class="inp !w-24" /> tables
+      <select id="qO" class="inp !w-auto">${(CFG.OUTLETS || []).map(o => `<option>${esc(o)}</option>`).join('')}</select>
+      <button id="qGo" class="btn">Generate</button><button id="qPr" class="btn ghost">🖨️ Print</button></div>
+      <div class="text-[11px] text-slate-400 noprint">Pehle website deploy karein (Vercel), phir yahan se QR banayein — warna QR localhost link ban jayega. Link: ${esc(base)}?table=N</div>
+      <div id="qGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div></div>`;
+    const gen = () => { const g = $('qGrid'); g.innerHTML = ''; const n = +$('qN').value || 1;
+      for (let i = 1; i <= n; i++) { const d = document.createElement('div'); d.className = 'border rounded-xl p-2 text-center'; const q = document.createElement('div'); q.className = 'flex justify-center'; d.innerHTML = `<div class="font-serif font-bold text-tealbrand">Hot &amp; Cool</div><div class="text-xs mb-1">Table ${i} • Scan &amp; Order</div>`; d.appendChild(q); g.appendChild(d);
+        new QRCode(q, { text: base + '?table=' + i + '&outlet=' + encodeURIComponent($('qO').value.split(',')[0]), width: 120, height: 120 }); } };
+    $('qGo').onclick = gen; $('qPr').onclick = () => window.print(); gen();
+  }
+})();
+</script>
+</body>
+</html>
